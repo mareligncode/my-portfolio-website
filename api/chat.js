@@ -18,7 +18,16 @@ export default async function handler(req, res) {
     return res.status(200).end()
   }
 
-  // 2. Read and sanitize API key from any supported env variable
+  // 2. Read and sanitize API keys (Groq preferred, Gemini fallback)
+  const rawGroqKey =
+    process.env.GROQ_API_KEY ||
+    process.env.grokapikey ||
+    process.env.GROK_API_KEY ||
+    process.env.VITE_GROQ_API_KEY ||
+    ''
+  const groqKey = rawGroqKey.replace(/^["'\s]+|["'\s]+$/g, '').trim()
+  const hasGroqKey = Boolean(groqKey && groqKey.length > 10)
+
   const rawKey =
     process.env.GEMINI_API_KEY ||
     process.env.VITE_GEMINI_API_KEY ||
@@ -33,14 +42,20 @@ export default async function handler(req, res) {
     return res.status(200).json({
       status: 'online',
       service: 'Marelign Portfolio AI Assistant',
-      apiKeyConfigured: hasValidKey,
+      groqConfigured: hasGroqKey,
+      groqKeyPreview: hasGroqKey
+        ? `${groqKey.substring(0, 4)}...${groqKey.substring(groqKey.length - 4)}`
+        : 'missing',
+      apiKeyConfigured: hasValidKey || hasGroqKey,
       keyPreview: hasValidKey
         ? `${apiKey.substring(0, 4)}...${apiKey.substring(apiKey.length - 4)}`
         : 'missing',
       environment: process.env.NODE_ENV || 'production',
-      message: hasValidKey
-        ? 'Gemini API key is successfully connected on the server!'
-        : 'GEMINI_API_KEY is not detected. Please add GEMINI_API_KEY to Vercel Environment Variables and trigger a Redeploy.',
+      message: hasGroqKey
+        ? 'Groq API key is connected on the server!'
+        : hasValidKey
+          ? 'Gemini API key is connected on the server!'
+          : 'No AI key detected. Add GROQ_API_KEY (or GEMINI_API_KEY) to Vercel Environment Variables and Redeploy.',
     })
   }
 
@@ -49,11 +64,11 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: 'Method Not Allowed' })
   }
 
-  if (!hasValidKey) {
+  if (!hasGroqKey && !hasValidKey) {
     return res.status(500).json({
-      error: 'GEMINI_API_KEY_MISSING',
+      error: 'AI_API_KEY_MISSING',
       message:
-        'AI is not connected. GEMINI_API_KEY is missing or empty in Vercel Environment Variables. Note: You must Redeploy on Vercel after adding the variable.',
+        'AI is not connected. GROQ_API_KEY (or GEMINI_API_KEY) is missing in Vercel Environment Variables. Redeploy after adding it.',
     })
   }
 
@@ -100,6 +115,53 @@ ${history.map((h) => `${h.role === 'user' ? 'User' : 'Assistant'}: ${h.text}`).j
 
 User Query: ${message}`
 
+    let reply = null
+    let lastError = null
+
+    // 5A. Try Groq API first (ultra-fast OpenAI-compatible inference)
+    if (hasGroqKey) {
+      const groqModels = ['llama-3.3-70b-versatile', 'llama-3.1-8b-instant']
+      for (const modelName of groqModels) {
+        try {
+          const groqRes = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              Authorization: `Bearer ${groqKey}`,
+            },
+            body: JSON.stringify({
+              model: modelName,
+              temperature: 0.4,
+              max_tokens: 900,
+              messages: [
+                { role: 'system', content: systemPrompt },
+                ...history
+                  .filter((h) => h && h.text)
+                  .map((h) => ({
+                    role: h.role === 'user' ? 'user' : 'assistant',
+                    content: h.text,
+                  })),
+                { role: 'user', content: message },
+              ],
+            }),
+          })
+          const groqData = await groqRes.json()
+          if (!groqRes.ok) {
+            throw new Error(groqData?.error?.message || `Groq HTTP ${groqRes.status}`)
+          }
+          const text = groqData?.choices?.[0]?.message?.content?.trim()
+          if (text) {
+            reply = text
+            break
+          }
+        } catch (err) {
+          console.warn(`Groq model ${modelName} failed:`, err.message)
+          lastError = err
+        }
+      }
+    }
+
+    // 5B. Fallback to Gemini if Groq didn't return a reply
     const modelsToTry = [
       'gemini-2.5-flash',
       'gemini-2.5-flash-lite',
@@ -107,10 +169,7 @@ User Query: ${message}`
       'gemini-1.5-flash',
     ]
 
-    let reply = null
-    let lastError = null
-
-    if (apiKey.startsWith('AQ.')) {
+    if (!reply && hasValidKey && apiKey.startsWith('AQ.')) {
       // Vertex AI Express Mode key (AQ.*)
       const apiVersions = ['v1', 'v1beta1']
       for (const modelName of modelsToTry) {
@@ -143,7 +202,7 @@ User Query: ${message}`
           }
         }
       }
-    } else {
+    } else if (!reply && hasValidKey) {
       // Standard Google AI Studio key (AIzaSy*)
       const genAI = new GoogleGenerativeAI(apiKey)
       for (const modelName of modelsToTry) {
