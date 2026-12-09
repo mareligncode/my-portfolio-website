@@ -100,28 +100,63 @@ ${history.map((h) => `${h.role === 'user' ? 'User' : 'Assistant'}: ${h.text}`).j
 
 User Query: ${message}`
 
-    const genAI = new GoogleGenerativeAI(apiKey)
     const modelsToTry = [
-      'gemini-1.5-flash',
+      'gemini-2.5-flash',
+      'gemini-2.5-flash-lite',
       'gemini-2.0-flash',
-      'gemini-1.5-flash-latest',
-      'gemini-1.5-pro',
-      'gemini-pro',
+      'gemini-1.5-flash',
     ]
 
     let reply = null
     let lastError = null
 
-    for (const modelName of modelsToTry) {
-      try {
-        const model = genAI.getGenerativeModel({ model: modelName })
-        const result = await model.generateContent(systemPrompt)
-        const response = await result.response
-        reply = response.text()
+    if (apiKey.startsWith('AQ.')) {
+      // Vertex AI Express Mode key (AQ.*)
+      const apiVersions = ['v1', 'v1beta1']
+      for (const modelName of modelsToTry) {
         if (reply) break
-      } catch (err) {
-        console.warn(`Model ${modelName} failed:`, err.message)
-        lastError = err
+        for (const version of apiVersions) {
+          try {
+            const endpoint = `https://aiplatform.googleapis.com/${version}/publishers/google/models/${modelName}:generateContent?key=${encodeURIComponent(apiKey)}`
+            const vertexRes = await fetch(endpoint, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                contents: [{ role: 'user', parts: [{ text: systemPrompt }] }],
+              }),
+            })
+            const vertexData = await vertexRes.json()
+            if (!vertexRes.ok) {
+              throw new Error(vertexData?.error?.message || `Vertex AI HTTP ${vertexRes.status}`)
+            }
+            const text = vertexData?.candidates?.[0]?.content?.parts
+              ?.map((p) => p.text || '')
+              .join('')
+              .trim()
+            if (text) {
+              reply = text
+              break
+            }
+          } catch (err) {
+            console.warn(`Vertex ${version} model ${modelName} failed:`, err.message)
+            lastError = err
+          }
+        }
+      }
+    } else {
+      // Standard Google AI Studio key (AIzaSy*)
+      const genAI = new GoogleGenerativeAI(apiKey)
+      for (const modelName of modelsToTry) {
+        try {
+          const model = genAI.getGenerativeModel({ model: modelName })
+          const result = await model.generateContent(systemPrompt)
+          const response = await result.response
+          reply = response.text()
+          if (reply) break
+        } catch (err) {
+          console.warn(`Model ${modelName} failed:`, err.message)
+          lastError = err
+        }
       }
     }
 
