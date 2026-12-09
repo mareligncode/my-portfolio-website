@@ -1,7 +1,10 @@
 import { useState, useEffect } from 'react'
 import { Sun, Moon, Menu, X, Sparkles } from 'lucide-react'
+import { usePortfolio } from '../context/PortfolioContext'
 
 const Header = ({ darkMode, toggleDarkMode }) => {
+  const { content } = usePortfolio()
+  const { profile } = content
   const [isScrolled, setIsScrolled] = useState(false)
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const [scrollProgress, setScrollProgress] = useState(0)
@@ -72,7 +75,7 @@ const Header = ({ darkMode, toggleDarkMode }) => {
             <div className="relative w-10 h-10 rounded-xl overflow-hidden shadow-md group-hover:shadow-[#fbad18]/35 transition-shadow duration-300 ring-1 ring-[#fbad18]/40">
               <div className="absolute inset-0 bg-gradient-to-br from-[#07324f] to-[#0d4b75] group-hover:from-[#0b4870] group-hover:to-[#07324f] transition-all duration-500" />
               <div className="absolute inset-0 flex items-center justify-center">
-                <span className="text-[#fbad18] font-black text-sm tracking-tight">MY</span>
+                <span className="text-[#fbad18] font-black text-sm tracking-tight">{profile.brandInitials}</span>
               </div>
               {/* Shine sweep */}
               <div className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 bg-gradient-to-r from-transparent via-white/35 to-transparent skew-x-12" />
@@ -81,10 +84,10 @@ const Header = ({ darkMode, toggleDarkMode }) => {
             {/* Name */}
             <div className="leading-tight">
               <span className={`block text-[15px] font-black tracking-tight ${darkMode ? 'text-white' : 'text-[#07324f]'}`}>
-                Marelign Yimer
+                {profile.firstName} {profile.lastName}
               </span>
               <span className="block text-[11px] font-bold tracking-wider uppercase text-[#d99006] dark:text-[#fbad18]">
-                Full-Stack Dev
+                {profile.brandSubtitle}
               </span>
             </div>
           </div>

@@ -1,10 +1,13 @@
 import { useRef, useEffect } from 'react'
 import { GitBranch, Calendar, Quote, Zap, Code2, Briefcase } from 'lucide-react'
-import photo from '../assets/marelignyimer.jpg'
-import marelign from '../assets/marelign.png'
+import { usePortfolio } from '../context/PortfolioContext'
+import { resolveAsset } from '../data/defaultPortfolioContent'
 
 const About = () => {
   const sectionRef = useRef(null)
+  const { content } = usePortfolio()
+  const { about, profile } = content
+  const profileImgSrc = resolveAsset(profile.profileImage, 'asset:profile')
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -49,7 +52,7 @@ const About = () => {
             About Me
           </p>
           <h2 className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-[#07324f] dark:text-white tracking-tight">
-            Engineering Systems That <span className="gradient-text">Make An Impact</span>
+            {about.headingPrefix} <span className="gradient-text">{about.headingHighlight}</span>
           </h2>
           <div className="w-24 h-1.5 bg-gradient-to-r from-[#07324f] to-[#fbad18] mx-auto rounded-full mt-4"></div>
         </div>
@@ -91,8 +94,8 @@ const About = () => {
                 <div className="relative w-full sm:w-[86%] md:w-[72%] lg:w-[68%] max-w-none translate-x-0 md:-translate-x-6 self-end">
                   <div className="relative w-full aspect-[4/5] overflow-hidden rounded-[34px] shadow-[0_28px_70px_rgba(15,23,42,0.18)]">
                     <img
-                      src={marelign}
-                      alt="Marelign Yimer — Full-Stack Software Engineer & AI Developer"
+                      src={profileImgSrc}
+                      alt={`${profile.firstName} ${profile.lastName} — Full-Stack Software Engineer & AI Developer`}
                       loading="eager"
                       decoding="async"
                       className="absolute inset-0 w-full h-full object-cover object-[50%_18%]"
@@ -107,13 +110,12 @@ const About = () => {
 
             {/* Stats */}
             <div className="flex items-center justify-between pt-4 border-t border-gray-100 dark:border-gray-800">
-              {[
-                { value: '15+', label: 'Projects', Icon: GitBranch },
-                { value: '3+',  label: 'Years Exp.', Icon: Calendar },
-              ].map((stat) => (
+              {(about.stats || []).map((stat, idx) => {
+                const Icon = idx === 0 ? GitBranch : Calendar
+                return (
                 <div key={stat.label} className="text-center group flex-1">
                   <div className="text-base text-gray-400 dark:text-gray-600 mb-2 group-hover:scale-110 group-hover:text-[#fbad18] transition-all duration-300 flex justify-center">
-                    <stat.Icon className="w-5 h-5" />
+                    <Icon className="w-5 h-5" />
                   </div>
                   <div className="text-2xl font-extrabold text-[#07324f] dark:text-[#fbad18]">
                     {stat.value}
@@ -122,7 +124,8 @@ const About = () => {
                     {stat.label}
                   </div>
                 </div>
-              ))}
+                )
+              })}
             </div>
           </div>
 
@@ -145,47 +148,40 @@ const About = () => {
 
               <div className="space-y-5 text-gray-600 dark:text-gray-400">
                 <p className="text-base leading-relaxed">
-                  I hold a{' '}
-                  <span className="text-[#07324f] dark:text-[#fbad18] font-semibold">
-                    BSc in Computer Science at BahirDar University,
-                  </span>{' '}
-                  and specialized as a Full Stack & MERN Developer, mastering algorithms, scalable distributed systems, and modern web application development. That
-                  foundation combined with real-world project experience lets me architect solutions that are
-                  both technically sound and user-centric.
+                  {about.bioIntro}
                 </p>
 
                 {/* RAMA Experience Highlight */}
-                <div className="flex items-start gap-3.5 rounded-2xl bg-[#07324f] text-white p-4 border border-[#fbad18]/40 shadow-md">
-                  <div className="mt-0.5 h-9 w-9 rounded-xl bg-[#fbad18] text-[#07324f] flex items-center justify-center flex-shrink-0">
-                    <Briefcase className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="text-sm font-bold text-white">
-                        Full-Stack Developer @ <span className="text-[#fbad18]">RAMA Software &amp; IT Solutions</span>
-                      </span>
-                      <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#fbad18]/15 text-[#fbad18] border border-[#fbad18]/30">
-                        2026 – Present
-                      </span>
+                {about.ramaHighlight && (
+                  <div className="flex items-start gap-3.5 rounded-2xl bg-[#07324f] text-white p-4 border border-[#fbad18]/40 shadow-md">
+                    <div className="mt-0.5 h-9 w-9 rounded-xl bg-[#fbad18] text-[#07324f] flex items-center justify-center flex-shrink-0">
+                      <Briefcase className="w-4 h-4" />
                     </div>
-                    <p className="text-xs text-gray-200 mt-1 leading-relaxed">
-                      Architecting &amp; shipping production-grade enterprise ERP systems powering daily manufacturing, inventory, HR, and finance operations.
-                    </p>
+                    <div>
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="text-sm font-bold text-white">
+                          {about.ramaHighlight.role} @ <span className="text-[#fbad18]">{about.ramaHighlight.company}</span>
+                        </span>
+                        <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#fbad18]/15 text-[#fbad18] border border-[#fbad18]/30">
+                          {about.ramaHighlight.period}
+                        </span>
+                      </div>
+                      <p className="text-xs text-gray-200 mt-1 leading-relaxed">
+                        {about.ramaHighlight.summary}
+                      </p>
+                    </div>
                   </div>
-                </div>
+                )}
 
                 {/* Pull quote */}
                 <div className="relative pl-5 border-l-4 border-[#fbad18] py-1">
                   <p className="text-base italic text-gray-700 dark:text-gray-300">
-                    "I don't just write code I solve problems, lead with empathy, and build with the end-user always in mind."
+                    "{about.quote}"
                   </p>
                 </div>
 
                 <p className="text-base leading-relaxed">
-                  My passion lies in bridging{' '}
-                  <span className="text-[#07324f] dark:text-[#fbad18] font-semibold">design</span> and{' '}
-                  <span className="text-[#07324f] dark:text-[#fbad18] font-semibold">developing</span>  turning
-                  complex requirements into clean, maintainable systems that scale.
+                  {about.bioClosing}
                 </p>
 
                 {/* Simple philosophy pills */}

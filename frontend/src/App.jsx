@@ -9,10 +9,18 @@ import Certificates from './components/Certificates'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
 import AIChatBot from './components/AIChatBot'
+import AdminDashboard from './components/AdminDashboard'
+import { PortfolioProvider } from './context/PortfolioContext'
 import { Analytics } from '@vercel/analytics/react'
 import './App.css'
 
 function App() {
+  const isMarelignAdminPath = (path) =>
+    path === '/marelign/admin' || path === '/marelign/admin/'
+
+  const [isAdminRoute, setIsAdminRoute] = useState(
+    () => typeof window !== 'undefined' && isMarelignAdminPath(window.location.pathname)
+  )
   const [darkMode, setDarkMode] = useState(() => {
     // Check localStorage or default to light mode
     try {
@@ -95,20 +103,43 @@ function App() {
     setDarkMode(!darkMode)
   }
 
+  const exitAdmin = () => {
+    if (typeof window !== 'undefined') {
+      window.history.pushState({}, '', '/')
+    }
+    setIsAdminRoute(false)
+  }
+
+  useEffect(() => {
+    const onPopState = () => {
+      setIsAdminRoute(isMarelignAdminPath(window.location.pathname))
+    }
+    window.addEventListener('popstate', onPopState)
+    return () => window.removeEventListener('popstate', onPopState)
+  }, [])
+
   return (
-    <div className={`min-h-screen ${darkMode ? 'dark bg-[#07070c] text-gray-100' : 'bg-white text-gray-900'} transition-colors duration-300`}>
-      <Header darkMode={darkMode} toggleDarkMode={toggleDarkMode} />
-      <Home darkMode={darkMode} />
-      <About />
-      <Skills />
-      <Projects />
-      <Resume />
-      <Certificates />
-      <Contact />
-      <Footer />
-      <AIChatBot />
-      <Analytics />
-    </div>
+    <PortfolioProvider>
+      {isAdminRoute ? (
+        <div className={darkMode ? 'dark' : ''}>
+          <AdminDashboard darkMode={darkMode} toggleDarkMode={toggleDarkMode} onExitAdmin={exitAdmin} />
+        </div>
+      ) : (
+        <div className={`min-h-screen ${darkMode ? 'dark bg-[#07070c] text-gray-100' : 'bg-white text-gray-900'} transition-colors duration-300`}>
+          <Header darkMode={darkMode} toggleDarkMode={toggleDarkMode} />
+          <Home darkMode={darkMode} />
+          <About />
+          <Skills />
+          <Projects />
+          <Resume />
+          <Certificates />
+          <Contact />
+          <Footer />
+          <AIChatBot />
+          <Analytics />
+        </div>
+      )}
+    </PortfolioProvider>
   )
 }
 

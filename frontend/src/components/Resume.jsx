@@ -1,58 +1,18 @@
 import { Download, GraduationCap, Briefcase } from 'lucide-react'
-import resume from '../assets/marelign yimer.pdf'
+import { usePortfolio } from '../context/PortfolioContext'
+import { resolveAsset } from '../data/defaultPortfolioContent'
 
 const Resume = () => {
-  const education = [
-    {
-      year: '2023 - 2026',
-      degree: 'Bachelor of Science in Computer Science',
-      institution: 'Bahir Dar University',
-      description: 'Specialized in Full-Stack Development & Distributed Systems',
-      cgpa: '3.65',
-    },
-  ]
-
-  const experience = [
-    {
-      year: '2026 June – Present',
-      position: 'Full-Stack Developer',
-      company: 'RAMA Software and IT Solutions',
-      description: [
-        'Architected and developed a production-grade ERP system with a team for Vector Advert & Manufacturing Company, digitizing manufacturing, inventory, HR, finance, CRM, and business operations.',
-        'Built scalable frontend and backend services using React.js, Node.js, Express.js, PostgreSQL, and ORM, with REST APIs and role-based access control.',
-        'Implemented real-time analytics and system updates using WebSockets, Supabase, and microservices-based backend architecture.',
-        'Deployed and supported the system for real-world daily business operations, from development through testing and production use.',
-      ],
-    },
-    {
-      year: '2025 – 2026',
-      position: 'Full-Stack Developer',
-      company: 'Freelance & Contract',
-      description:
-        'Advanced development of scalable web and mobile applications using React, React Native with Expo, Node.js, Express, Golang, MySQL, and ORM. Mentoring junior developers and implementing best practices.',
-    },
-    {
-      year: '2024 – 2025',
-      position: 'Junior Full-Stack Developer',
-      company: 'Bahir Dar University',
-      description:
-        'Developed and maintained multiple projects. Worked with various technologies including MongoDB, Express, React, and Node.js.',
-    },
-    {
-      year: '2023',
-      position: 'Algorithm, Programming & Machine Learning Basics',
-      company: 'Bahir Dar University',
-      description:
-        'Started my professional journey studying the logic of programming and learning industry best practices.',
-    },
-  ]
+  const { content } = usePortfolio()
+  const education = content.education || []
+  const experience = content.experience || []
+  const cvHref = resolveAsset(content.profile?.cvUrl, 'asset:cv')
 
   const downloadResume = () => {
-    // Placeholder - replace with actual resume URL
-    const resumeUrl = resume
     const link = document.createElement('a')
-    link.href = resumeUrl
-    link.download = 'Marelign.pdf'
+    link.href = cvHref
+    link.target = '_blank'
+    link.download = 'Marelign_Yimer_CV.pdf'
     link.click()
   }
 

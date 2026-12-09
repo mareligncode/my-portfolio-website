@@ -1,109 +1,13 @@
 import { Github, Youtube, ExternalLink } from './Icons'
-import logo from '../assets/logo.png'
-import car from '../assets/car.png'
-import student from '../assets/student.jpg'
-import job from '../assets/job.webp'
-import image from '../assets/transport.webp'
-import hotel from '../assets/r1unison.webp'
-import farmer from '../assets/farmer.webp'
-import ai from '../assets/ai.jpg'
-import erp from '../assets/erp.jpg'
+import { usePortfolio } from '../context/PortfolioContext'
+import { resolveAsset } from '../data/defaultPortfolioContent'
+
 const Projects = () => {
-  // Placeholder projects - easy to replace with real projects
-  const projects = [
-    {
-      id: 10,
-      title: 'Vector Advert & Manufacturing – Complete ERP System',
-      description:
-        'A full-scale Enterprise Resource Planning (ERP) system I built and deployed with my team for Vector Advert & Manufacturing Company. The platform digitizes the entire business workflow  from manufacturing production tracking, inventory & warehouse management, and supply chain operations to advertising campaign management, employee HR, finance & accounting, CRM, and real-time analytics dashboards. This was one of my proudest achievements: architecting and delivering a production-grade enterprise system that is actively used by the company to run their day-to-day operations.',
-      image: erp,
-      techStack: ['React', 'Node.js', 'Express', 'postgress with orm', 'REST API', 'Role-Based Access', 'Real-Time Analytics','web sockets','supbase','micro services with supabase and node backend service'],
-      live: 'https://vectoradvert.com/erp',
-    },
-    {
-      id: 1,
-      title: 'Amazon ethiopia Platform',
-      description:
-        'A full cloned amazon e-commerce platform with user authentication, payment integration with chapa , and admin,seller,buyer,delivery dashboard. Built with React, golang with gin, and mysql with gorm',
-      image: logo,
-      techStack: ['React', 'golang,gin', 'mysql,gorm', 'chapa', 'rest api','kafka','docker-container'],
-      github: 'https://github.com/mareligncode/ethiopian-amazon',
-      //live: 'https://example.com',
-    },
-    {
-      id: 2,
-      title: 'car rental system',
-      description:
-        'A cpmplet car rental system for  for company that have car rent service  can give service based on tis full fetured system with payment integration.',
-      image: car,
-      techStack: ['React,boostatrap', 'Socket.io', 'Node.js', 'express', 'monogdb', 'REST-API', 'chapa'],
-      github: 'https://github.com/mareligncode/car-Rental-system-web-application',
-      live: 'https://car-rental-system-web-application-2.onrender.com/',
-    },
-    {
-      id: 3,
-      title: 'ethiopian student assitant',
-      description:
-        'A comprehensive AI-powered Student Assistant project integrating Google Gemini and OpenAI ChatGPT using LangChain and LangGraph. The system includes both web and mobile applications designed to support Ethiopian students, trained based on the Ethiopian curriculum. This was a team project, and I contributed 50% across backend development, web frontend, and mobile app development.',
-      image: student,
-      techStack: ['node.js', 'express', 'react', 'Tailwind CSS', 'react native', 'expo', 'rest-API', 'langchain', 'mongo databse', 'vector databse using mongodb atlas'],
-      github: 'https://github.com/fsr-software-solution/School-eAssistant',
-      // live: 'https://expo.dev/artifacts/eas/7wviiZNRRXBuqqpcCiQAP5.apk',
-    },
-    {
-      id: 9,
-      title: 'future impact ai tutore ',
-      description:
-        'Our 3-member team built a fully anonymous AI-powered learning platform from scratch in 48 hours and won first place at the Bahir Dar University AI Hackathon. The system uses AI agents for study planning, course creation, presentations, learning materials, and web/YouTube search. My role included frontend development, backend support, system design, version control, and payment integration.',
-
-      image: ai,
-      techStack: ['React', 'fast api', 'mysql with sequelize orm', 'socket.io', 'REST-API', 'tailwind css'],
-      github: 'https://github.com/mareligncode/complete_ai_tutor',
-      youtube: 'https://youtu.be/eFTHgxV-pUI',
-      //  live: 'https://example.com',
-    },
-    {
-      id: 4,
-      title: 'hotel human resource management(hr)',
-      description:
-        'This is a hotel Human Resource Management System with six distinct actors, each having their own roles and responsibilities. The system manages the entire HR process digitally, improving organization and efficiency within hotel operations.',
-
-      image: hotel,
-      techStack: ['React', 'express', 'Node.js', 'mysql with sequelize orm', 'socket.io', 'REST-API', 'tailwind css'],
-      github: 'https://github.com/mareligncode/hr-system',
-      //  live: 'https://example.com',
-    },
-    {
-      id: 5,
-      title: 'job recruitment',
-      description:
-        'A real AI-powered job recruitment platform that connects clients and freelancers in Ethiopia. The AI performs job and skill validation and evaluates freelancers based on their tier, profile, and CV.',
-      image: job,
-      techStack: ['react', 'supabse ', 'express', 'nodejs', 'gemini', 'REST-API'],
-      github: 'https://github.com/mareligncode/resume-scout-pro',
-      live: 'https://cve-finder-mobile-ui.lovable.app',
-    },
-    {
-      id: 6,
-      title: 'transportaion system',
-      description:
-        'This is a Computer Science graduating project that is almost complete. The project is a real transportation system for Ethiopia designed to replace the manual ticketing system used in stations. It helps store data securely, reduce passenger queues, prevent ticket scams, and save time for both passengers and transport operators. The project includes both a mobile app and a web application. My role was developing the entire backend.',
-      image: image,
-      techStack: ['React', 'nodejs', 'express', 'REST-API', 'MONGODB', 'bootstarp'],
-      github: 'https://github.com/mareligncode/bahirdar-transportsion-system',
-      //  live: 'https://example.com',
-    },
-    {
-      id: 7,
-      title: 'farmer',
-      description:
-        ' A real AI-powered farmer platform that assist sessionally  farmers  as agriculture expert.to prevent crop disease and pests and to increase crop yield. it also provide market price information and weather information.',
-      image: farmer,
-      techStack: ['react', 'supabse ', 'express', 'nodejs', 'gemini', 'REST-API', 'monogdb'],
-      github: 'https://github.com/mareligncode/farmlink-ethiopia',
-      live: 'https://professor-agri.lovable.app',
-    },
-  ]
+  const { content } = usePortfolio()
+  const projects = (content.projects || []).map((p) => ({
+    ...p,
+    image: resolveAsset(p.image, 'asset:erp'),
+  }))
 
   return (
     <section

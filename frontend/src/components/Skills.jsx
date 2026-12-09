@@ -1,52 +1,15 @@
 import { Code2, Server, Database, Terminal } from 'lucide-react'
+import { usePortfolio } from '../context/PortfolioContext'
+
+const ICON_MAP = { Code2, Server, Database, Terminal }
 
 const Skills = () => {
-  const skillCategories = [
-    {
-      title: 'Frontend',
-      Icon: Code2,
-      skills: [
-        { name: 'React', level: 95 },
-        { name: 'JavaScript', level: 95 },
-        { name: 'HTML/CSS', level: 95 },
-        { name: 'Tailwind CSS', level: 95 },
-        { name: 'Bootstrap', level: 80 },
-      ],
-    },
-    {
-      title: 'Backend',
-      Icon: Server,
-      skills: [
-        { name: 'Node.js', level: 95 },
-        { name: 'Express.js', level: 95 },
-        { name: 'REST APIs', level: 90 },
-        { name: 'go', level: 75 },
-        { name: 'golang gin', level: 80 },
-      ],
-    },
-    {
-      title: 'Database',
-      Icon: Database,
-      skills: [
-        { name: 'MongoDB', level: 90 },
-        { name: 'MySQL', level: 90 },
-        { name: 'orm  and gorm', level: 85 },
-      ],
-    },
-    {
-      title: 'Tools & DevOps',
-      Icon: Terminal,
-      skills: [
-        { name: 'Git', level: 90 },
-        { name: 'Docker', level: 80 },
-        { name: 'Postman', level: 75 },
-        { name: 'Soft Skills', isHeader: true },
-        { name: 'Communication', level: 90 },
-        { name: 'Teamwork', level: 95 },
-        { name: 'Problem Solving', level: 90 },
-      ],
-    },
-  ]
+  const { content } = usePortfolio()
+  const skillCategories = (content.skills || []).map((cat) => ({
+    ...cat,
+    Icon: ICON_MAP[cat.icon] || Code2,
+    skills: cat.items || cat.skills || [],
+  }))
 
   return (
     <section

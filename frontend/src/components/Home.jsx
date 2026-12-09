@@ -9,146 +9,28 @@ import {
   Sparkles
 } from 'lucide-react'
 import { Github, Linkedin, Telegram } from './Icons'
-import resume from '../assets/marelign yimer.pdf'
 import CircularCarousel from './CircularCarousel'
-
-// Portfolio project images
-import erp from '../assets/erp.jpg'
-import ai from '../assets/ai.jpg'
-import logo from '../assets/logo.png'
-import student from '../assets/student.jpg'
-import job from '../assets/job.webp'
-import car from '../assets/car.png'
-import farmer from '../assets/farmer.webp'
-import hotel from '../assets/r1unison.webp'
-import image from '../assets/transport.webp'
-
-// Real projects mapped with user's portfolio roles & technologies
-const PORTFOLIO_PROJECTS = [
-  {
-    id: 10,
-    src: erp,
-    alt: 'Vector Advert ERP Platform',
-    title: 'Vector Advert ERP Platform',
-    subtitle: 'Enterprise Resource Planning',
-    role: 'Enterprise ERP Architect',
-    description:
-      'Production-grade ERP platform digitizing inventory, supply chain, manufacturing, HR, finance, and real-time operations actively running company-wide.',
-    tags: ['React', 'Node.js', 'PostgreSQL', 'WebSockets', 'Supabase'],
-    live: 'https://vectoradvert.com/erp',
-    badge: 'Production ERP'
-  },
-  {
-    id: 9,
-    src: ai,
-    alt: 'Future Impact AI Tutor',
-    title: 'Future Impact AI Tutor',
-    subtitle: '1st Place Hackathon Winner',
-    role: 'AI & Full-Stack Developer',
-    description:
-      'Autonomous AI learning agents for study planning, course synthesis, and real-time tutoring — built in 48hrs and awarded 1st Place at BDU.',
-    tags: ['FastAPI', 'React', 'LangChain', 'Socket.io', 'MySQL'],
-    github: 'https://github.com/mareligncode/complete_ai_tutor',
-    youtube: 'https://youtu.be/eFTHgxV-pUI',
-    badge: '🏆 1st Place Winner'
-  },
-  {
-    id: 1,
-    src: logo,
-    alt: 'Amazon Ethiopia Platform',
-    title: 'Amazon Ethiopia Platform',
-    subtitle: 'E-Commerce & Microservices',
-    role: 'Distributed Systems & Go Developer',
-    description:
-      'High-scale e-commerce architecture with 4 distinct actor portals (admin/seller/buyer/courier), Chapa payments, and Kafka messaging queues.',
-    tags: ['Go / Gin', 'Kafka', 'React', 'Docker', 'GORM'],
-    github: 'https://github.com/mareligncode/ethiopian-amazon',
-    badge: 'High-Scale Go'
-  },
-  {
-    id: 3,
-    src: student,
-    alt: 'Ethiopian Student Assistant',
-    title: 'Student AI Assistant',
-    subtitle: 'Curriculum-Trained AI',
-    role: 'AI Backend & Mobile Lead',
-    description:
-      'Curriculum-aligned AI student tutor integrating Google Gemini and ChatGPT via LangChain and LangGraph for web and mobile.',
-    tags: ['LangChain', 'Gemini', 'React Native', 'Node.js', 'MongoDB Atlas'],
-    github: 'https://github.com/fsr-software-solution/School-eAssistant',
-    badge: 'AI + Mobile'
-  },
-  {
-    id: 5,
-    src: job,
-    alt: 'AI Job Recruitment Platform',
-    title: 'AI Job Recruitment',
-    subtitle: 'Talent & Resume Matcher',
-    role: 'Full-Stack & AI Engineer',
-    description:
-      'Next-gen freelance recruitment platform utilizing Gemini AI to automatically validate candidate resumes, tiers, and technical credentials.',
-    tags: ['React', 'Gemini AI', 'Supabase', 'Node.js', 'Express'],
-    github: 'https://github.com/mareligncode/resume-scout-pro',
-    live: 'https://cve-finder-mobile-ui.lovable.app',
-    badge: 'AI Recruiter'
-  },
-  {
-    id: 2,
-    src: car,
-    alt: 'Car Rental Booking System',
-    title: 'Car Rental System',
-    subtitle: 'Fleet & Booking Platform',
-    role: 'Full-Stack Web Developer',
-    description:
-      'Full-featured enterprise vehicle rental application with real-time availability tracking, dynamic invoicing, and Chapa payment integration.',
-    tags: ['React', 'Node.js', 'Express', 'MongoDB', 'Socket.io', 'Chapa'],
-    github: 'https://github.com/mareligncode/car-Rental-system-web-application',
-    live: 'https://car-rental-system-web-application-2.onrender.com/',
-    badge: 'Full-Stack Web'
-  },
-  {
-    id: 7,
-    src: farmer,
-    alt: 'FarmLink Ethiopia',
-    title: 'FarmLink AI Agri',
-    subtitle: 'AgTech & Expert Advisor',
-    role: 'AI & Full-Stack Developer',
-    description:
-      'AI agricultural advisor aiding Ethiopian farmers with real-time crop disease diagnosis, market pricing intelligence, and climate forecasts.',
-    tags: ['React', 'Gemini AI', 'Supabase', 'Node.js', 'MongoDB'],
-    github: 'https://github.com/mareligncode/farmlink-ethiopia',
-    live: 'https://professor-agri.lovable.app',
-    badge: 'AgTech AI'
-  },
-  {
-    id: 4,
-    src: hotel,
-    alt: 'Hotel HR Management System',
-    title: 'Hotel HR Management',
-    subtitle: '6-Actor Digital Workflow',
-    role: 'Full-Stack Systems Engineer',
-    description:
-      'Comprehensive hotel human resource operations system orchestrating 6 distinct user tiers, staff scheduling, payroll, and auditing.',
-    tags: ['React', 'Node.js', 'Sequelize ORM', 'MySQL', 'Socket.io'],
-    github: 'https://github.com/mareligncode/hr-system',
-    badge: 'Enterprise HR'
-  },
-  {
-    id: 6,
-    src: image,
-    alt: 'Bahir Dar Transportation System',
-    title: 'Transit Ticketing System',
-    subtitle: 'Digital Anti-Fraud Transit',
-    role: 'Backend Systems Architect',
-    description:
-      'Digital public transit management system built to modernize station paper ticketing, eliminate fraud, and stream real-time passenger queues.',
-    tags: ['Node.js', 'Express', 'MongoDB', 'React', 'Bootstrap'],
-    github: 'https://github.com/mareligncode/bahirdar-transportsion-system',
-    badge: 'Backend Architecture'
-  }
-]
+import { usePortfolio } from '../context/PortfolioContext'
+import { resolveAsset } from '../data/defaultPortfolioContent'
 
 const Home = ({ darkMode }) => {
+  const { content } = usePortfolio()
+  const { profile, contact, projects } = content
+
+  const PORTFOLIO_PROJECTS = projects.map((p) => ({
+    id: p.id,
+    src: resolveAsset(p.image, 'asset:erp'),
+    alt: p.shortTitle || p.title,
+    title: p.shortTitle || p.title,
+    subtitle: p.subtitle || '',
+    role: p.role || '',
+    description: p.shortDescription || p.description,
+    tags: p.techStack || [],
+    live: p.live,
+    github: p.github,
+    youtube: p.youtube,
+    badge: p.badge || '',
+  }))
   const [typedText, setTypedText] = useState('')
   const [textIndex, setTextIndex] = useState(0)
   const [isDeleting, setIsDeleting] = useState(false)
@@ -163,7 +45,7 @@ const Home = ({ darkMode }) => {
   })
   const [windowWidth, setWindowWidth] = useState(typeof window !== 'undefined' ? window.innerWidth : 1200)
 
-  const roles = [
+  const roles = profile.roles?.length ? profile.roles : [
     'Full-Stack Developer',
     'MERN Stack Architect',
     'Software Engineer',
@@ -245,7 +127,7 @@ const Home = ({ darkMode }) => {
   }
 
   const openResume = () => {
-    window.open(resume, '_blank')
+    window.open(resolveAsset(profile.cvUrl, 'asset:cv'), '_blank')
   }
 
   // Adaptive card width tailored for the right-hand side hero column
@@ -287,19 +169,19 @@ const Home = ({ darkMode }) => {
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-[#fbad18]" />
               </span>
               <span className="text-xs font-semibold tracking-wide text-[#07324f] dark:text-[#fbad18]">
-                Available for Hire &bull; Addis Ababa &bull; Remote
+                {profile.availability}
               </span>
             </div>
 
             {/* Name Heading */}
             <div className="space-y-1">
               <span className="text-xs font-bold tracking-widest uppercase text-[#d99006] dark:text-[#fbad18] block">
-                Full-Stack Developer &bull; MERN Architect &bull; AI Engineer
+                {profile.tagline}
               </span>
               <h1 className="text-4xl sm:text-5xl lg:text-5xl font-black tracking-tight leading-tight">
-                <span className="text-[#07324f] dark:text-white">Marelign </span>
+                <span className="text-[#07324f] dark:text-white">{profile.firstName} </span>
                 <span className="text-[#fbad18]">
-                  Yimer
+                  {profile.lastName}
                 </span>
               </h1>
             </div>
@@ -313,7 +195,7 @@ const Home = ({ darkMode }) => {
 
             {/* Clean Professional Bio */}
             <p className="text-sm sm:text-base text-gray-700 dark:text-gray-200 max-w-xl leading-relaxed font-normal">
-              Software Engineer based in Addis Ababa with 3+ years delivering production-grade enterprise systems, scalable web applications, and autonomous AI agents. Specializing in high-performance backends, modern React architectures, and robust cloud services.
+              {profile.heroBio}
             </p>
 
             {/* Action Buttons */}
@@ -345,26 +227,14 @@ const Home = ({ darkMode }) => {
 
             {/* Quick Metrics Bar */}
             <div className="grid grid-cols-3 gap-2.5 pt-2 max-w-lg">
-              <div className="p-3 rounded-xl bg-white/80 dark:bg-[#07324f]/30 border border-gray-200/90 dark:border-[#07324f] text-center shadow-xs">
-                <div className="text-xl sm:text-2xl font-black text-[#07324f] dark:text-[#fbad18]">
-                  15+
+              {(profile.metrics || []).map((m, idx) => (
+                <div key={idx} className="p-3 rounded-xl bg-white/80 dark:bg-[#07324f]/30 border border-gray-200/90 dark:border-[#07324f] text-center shadow-xs">
+                  <div className={`text-xl sm:text-2xl font-black ${idx === 2 ? 'text-[#fbad18]' : 'text-[#07324f] dark:text-[#fbad18]'}`}>
+                    {m.value}
+                  </div>
+                  <div className="text-[11px] font-semibold text-gray-600 dark:text-gray-300">{m.label}</div>
                 </div>
-                <div className="text-[11px] font-semibold text-gray-600 dark:text-gray-300">Projects</div>
-              </div>
-
-              <div className="p-3 rounded-xl bg-white/80 dark:bg-[#07324f]/30 border border-gray-200/90 dark:border-[#07324f] text-center shadow-xs">
-                <div className="text-xl sm:text-2xl font-black text-[#07324f] dark:text-[#fbad18]">
-                  3+ Years
-                </div>
-                <div className="text-[11px] font-semibold text-gray-600 dark:text-gray-300">Experience</div>
-              </div>
-
-              <div className="p-3 rounded-xl bg-white/80 dark:bg-[#07324f]/30 border border-gray-200/90 dark:border-[#07324f] text-center shadow-xs">
-                <div className="text-xl sm:text-2xl font-black text-[#fbad18]">
-                  🏆 1st
-                </div>
-                <div className="text-[11px] font-semibold text-gray-600 dark:text-gray-300">AI Hackathon</div>
-              </div>
+              ))}
             </div>
 
             {/* Direct Social Links */}
@@ -373,7 +243,7 @@ const Home = ({ darkMode }) => {
                 Connect:
               </span>
               <a
-                href="https://github.com/mareligncode"
+                href={contact.github}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="p-2 rounded-lg border border-gray-200/90 dark:border-white/10 bg-white/80 dark:bg-[#07324f]/40 text-[#07324f] dark:text-gray-200 hover:text-[#fbad18] dark:hover:text-[#fbad18] hover:border-[#fbad18] dark:hover:border-[#fbad18] transition-colors shadow-xs cursor-pointer"
@@ -382,7 +252,7 @@ const Home = ({ darkMode }) => {
                 <Github className="w-4 h-4" />
               </a>
               <a
-                href="https://www.linkedin.com/in/marelign-yimer-298635369/"
+                href={contact.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="p-2 rounded-lg border border-gray-200/90 dark:border-white/10 bg-white/80 dark:bg-[#07324f]/40 text-[#07324f] dark:text-gray-200 hover:text-[#fbad18] dark:hover:text-[#fbad18] hover:border-[#fbad18] dark:hover:border-[#fbad18] transition-colors shadow-xs cursor-pointer"
@@ -391,7 +261,7 @@ const Home = ({ darkMode }) => {
                 <Linkedin className="w-4 h-4" />
               </a>
               <a
-                href="https://t.me/marelignY"
+                href={contact.telegram}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="p-2 rounded-lg border border-gray-200/90 dark:border-white/10 bg-white/80 dark:bg-[#07324f]/40 text-[#07324f] dark:text-gray-200 hover:text-[#fbad18] dark:hover:text-[#fbad18] hover:border-[#fbad18] dark:hover:border-[#fbad18] transition-colors shadow-xs cursor-pointer"
@@ -400,7 +270,7 @@ const Home = ({ darkMode }) => {
                 <Telegram className="w-4 h-4" />
               </a>
               <a
-                href="mailto:yimermarelign@gmail.com"
+                href={`mailto:${contact.email}`}
                 className="p-2 rounded-lg border border-gray-200/90 dark:border-white/10 bg-white/80 dark:bg-[#07324f]/40 text-[#07324f] dark:text-gray-200 hover:text-[#fbad18] dark:hover:text-[#fbad18] hover:border-[#fbad18] dark:hover:border-[#fbad18] transition-colors shadow-xs cursor-pointer"
                 title="Email Marelign"
               >
@@ -491,7 +361,7 @@ const Home = ({ darkMode }) => {
               <div className="pt-2.5 flex items-center justify-between text-[11px] text-gray-600 dark:text-gray-300 border-t border-gray-200/70 dark:border-white/[0.08] mt-2">
                 <span className="flex items-center gap-1.5 font-medium">
                   <Sparkles className="w-3.5 h-3.5 text-[#fbad18]" />
-                  Showing 9 Real Production Systems
+                  Showing {PORTFOLIO_PROJECTS.length} Real Production Systems
                 </span>
                 <button
                   onClick={() => scrollToSection('projects')}

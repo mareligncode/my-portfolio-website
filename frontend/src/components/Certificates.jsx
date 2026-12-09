@@ -1,45 +1,13 @@
 import { ExternalLink, Award, Calendar } from 'lucide-react'
-import logo from '../assets/hackaton.jpg'
-import demera from '../assets/demera-mern.png'
-import codedeva from '../assets/code.png'
-import tempo from '../assets/tempo.jpg'
+import { usePortfolio } from '../context/PortfolioContext'
+import { resolveAsset } from '../data/defaultPortfolioContent'
 
 const Certificates = () => {
-  // Placeholder certificates - replace with your actual certificates
-  const certificates = [
-    {
-      id: 1,
-      title: 'AI Hackaton',
-      issuer: 'BDU computing assocation and partners',
-      date: ' 2026',
-      description: 'Winner of 1st Place at the Bahir Dar University Computing Association AI Hackathon. Collaborated with a team to build an autonomous AI-powered learning system during an intensive and highly competitive hackathon.',
-      image: logo
-    },
-    {
-      id: 2,
-      title: '3-Month Dedicated Full Stack Development Training',
-      issuer: 'Demera Percipio Tech',
-      date: 'December 2025',
-      description: 'Earned certification for completing the full path 3-month dedicated full stack development training.',
-      image: demera
-    },
-    {
-      id: 3,
-      title: 'MERN full stack web development ',
-      issuer: 'codveda',
-      date: 'November 2025',
-      description: 'Successfully completed a comprehensive bootcamp and projects in modern web development, covering React.js, Node.js, and database technologies.',
-      image: codedeva,
-    },
-     {
-      id: 4,
-      title: 'Bachlor of Computer Science ',
-      issuer: 'Bahirdar University',
-      date: 'june 2026',
-      description: 'Successfully completed a Bachelor of Science in Computer Science from Bahir Dar University with a CGPA of 3.65 and an Exit Exam score of 78%. Throughout my studies, I gained strong theoretical knowledge and extensive hands-on practical experience in software development, data structures and algorithms, database systems, operating systems, computer networks, software engineering, web and mobile application development, and problem-solving through real-world academic and personal projects.',
-      image: tempo,
-    },
-  ]
+  const { content } = usePortfolio()
+  const certificates = (content.certificates || []).map((cert) => ({
+    ...cert,
+    image: resolveAsset(cert.image, 'asset:hackathon'),
+  }))
 
   return (
     <section

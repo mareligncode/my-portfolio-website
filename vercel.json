@@ -12,6 +12,18 @@
       "destination": "/api/contact.js"
     },
     {
+      "source": "/api/auth",
+      "destination": "/api/auth.js"
+    },
+    {
+      "source": "/api/content",
+      "destination": "/api/content.js"
+    },
+    {
+      "source": "/api/upload",
+      "destination": "/api/upload.js"
+    },
+    {
       "source": "/((?!api/).*)",
       "destination": "/index.html"
     }

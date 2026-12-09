@@ -1,7 +1,10 @@
 import { useState } from 'react'
 import { Mail, Phone, MapPin, Send, Loader2, Github, Linkedin, Facebook, Telegram } from './Icons'
+import { usePortfolio } from '../context/PortfolioContext'
 
 const Contact = () => {
+  const { content } = usePortfolio()
+  const { contact } = content
   const [formData, setFormData] = useState({ name: '', email: '', phone: '', message: '' })
   const [status, setStatus] = useState('')
 
@@ -110,28 +113,28 @@ const Contact = () => {
     {
       Icon: Mail,
       label: 'Email',
-      value: 'yimermarelign@gmail.com',
-      href: 'mailto:yimermarelign@gmail.com',
+      value: contact.email,
+      href: `mailto:${contact.email}`,
     },
     {
       Icon: Phone,
       label: 'Phone',
-      value: '+251 945 342 453',
-      href: 'tel:+251945342453',
+      value: contact.phone,
+      href: `tel:${String(contact.phone || '').replace(/\s+/g, '')}`,
     },
     {
       Icon: MapPin,
       label: 'Location',
-      value: 'Addis Ababa, Ethiopia (Open for on-site & remote worldwide)',
+      value: contact.location,
       href: null,
     },
   ]
 
   const socials = [
-    { Icon: Github, href: 'https://github.com/mareligncode', label: 'GitHub' },
-    { Icon: Linkedin, href: 'https://www.linkedin.com/in/marelign-yimer-298635369/', label: 'LinkedIn' },
-    { Icon: Facebook, href: 'https://www.facebook.com/profile.php?id=100070214702976&mibextid=rS40aB7S9Ucbxw6v', label: 'Facebook' },
-    { Icon: Telegram, href: 'https://t.me/marelignY', label: 'Telegram' },
+    { Icon: Github, href: contact.github, label: 'GitHub' },
+    { Icon: Linkedin, href: contact.linkedin, label: 'LinkedIn' },
+    { Icon: Facebook, href: contact.facebook, label: 'Facebook' },
+    { Icon: Telegram, href: contact.telegram, label: 'Telegram' },
   ]
 
   return (
