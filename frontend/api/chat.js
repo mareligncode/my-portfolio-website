@@ -116,6 +116,7 @@ ${history.map((h) => `${h.role === 'user' ? 'User' : 'Assistant'}: ${h.text}`).j
 User Query: ${message}`
 
     let reply = null
+    let groqError = null
     let lastError = null
 
     // 5A. Try Groq API first (ultra-fast OpenAI-compatible inference)
@@ -156,6 +157,7 @@ User Query: ${message}`
           }
         } catch (err) {
           console.warn(`Groq model ${modelName} failed:`, err.message)
+          groqError = err.message
           lastError = err
         }
       }
@@ -220,10 +222,12 @@ User Query: ${message}`
     }
 
     if (!reply) {
-      throw (
-        lastError ||
-        new Error('Failed to generate AI response from available Gemini models.')
-      )
+      return res.status(500).json({
+        error: hasGroqKey ? 'AI_GENERATION_FAILED' : 'GEMINI_GENERATION_FAILED',
+        groqConfigured: hasGroqKey,
+        groqError,
+        message: groqError || lastError?.message || 'Failed to generate AI response.',
+      })
     }
 
     return res.status(200).json({ reply })
