@@ -71,7 +71,7 @@ const Resume = () => {
             <div className="mt-10 scroll-reveal-scale">
               <button
                 onClick={downloadResume}
-                className="btn-primary magnetic-btn ripple px-8 py-4 text-white rounded-xl font-semibold text-base shadow-lg hover-glow group"
+                className="magnetic-btn ripple px-8 py-4 bg-[#fbad18] hover:bg-[#ffc145] text-[#07324f] rounded-xl font-bold text-base shadow-lg shadow-[#fbad18]/25 hover-glow group cursor-pointer"
               >
                 <span className="flex items-center">
                   <Download className="w-5 h-5 mr-2 group-hover:translate-y-0.5 transition-transform" />
@@ -84,9 +84,9 @@ const Resume = () => {
           <div className="grid md:grid-cols-2 gap-16 lg:gap-20">
             {/* Education */}
             <div className="scroll-reveal-left">
-              <h3 className="text-3xl font-bold mb-12 dark:text-white text-gray-900 flex items-center">
-                <div className="w-12 h-12 bg-gradient-to-br from-indigo-500 to-purple-500 rounded-xl flex items-center justify-center mr-4 shadow-lg pulse-glow hover:scale-110 transition-transform">
-                  <GraduationCap className="w-6 h-6 text-white" />
+              <h3 className="text-3xl font-bold mb-12 dark:text-white text-[#07324f] flex items-center">
+                <div className="w-12 h-12 bg-[#07324f] rounded-xl flex items-center justify-center mr-4 shadow-lg pulse-glow hover:scale-110 transition-transform border border-[#fbad18]/30">
+                  <GraduationCap className="w-6 h-6 text-[#fbad18]" />
                 </div>
                 Education
               </h3>
@@ -94,18 +94,18 @@ const Resume = () => {
                 {education.map((edu, index) => (
                   <div
                     key={index}
-                    className="relative pl-10 border-l-2 border-indigo-500/30 dark:border-indigo-400/30 stagger-item hover-glow group"
+                    className="relative pl-10 border-l-2 border-[#07324f]/30 dark:border-[#fbad18]/30 stagger-item hover-glow group"
                   >
-                    <div className="absolute -left-[9px] top-0 w-4 h-4 bg-gradient-to-br from-indigo-500 to-purple-500 rounded-full shadow-lg group-hover:scale-150 group-hover:shadow-xl transition-all duration-300"></div>
+                    <div className="absolute -left-[9px] top-0 w-4 h-4 bg-[#fbad18] rounded-full shadow-lg group-hover:scale-150 group-hover:shadow-xl transition-all duration-300 border-2 border-[#07324f]"></div>
                     <div className="mb-3">
-                      <span className="text-sm font-bold text-indigo-600 dark:text-indigo-400 uppercase tracking-wider">
+                      <span className="text-sm font-bold text-[#d99006] dark:text-[#fbad18] uppercase tracking-wider">
                         {edu.year}
                       </span>
                     </div>
                     <h4 className="text-xl font-bold mb-2 dark:text-white text-gray-900">
                       {edu.degree}
                     </h4>
-                    <p className="text-indigo-600 dark:text-indigo-400 font-semibold mb-3">
+                    <p className="text-[#07324f] dark:text-[#fbad18] font-semibold mb-3">
                       {edu.institution}
                     </p>
                     <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
@@ -113,7 +113,7 @@ const Resume = () => {
                     </p>
                     {edu.cgpa && (
                       <p className="text-gray-800 dark:text-gray-200 font-semibold mt-2">
-                        CGPA: <span className="text-indigo-600 dark:text-indigo-400">{edu.cgpa}</span>
+                        CGPA: <span className="text-[#07324f] dark:text-[#fbad18]">{edu.cgpa}</span>
                       </p>
                     )}
                   </div>
@@ -123,9 +123,9 @@ const Resume = () => {
 
             {/* Experience */}
             <div className="scroll-reveal-right">
-              <h3 className="text-3xl font-bold mb-12 dark:text-white text-gray-900 flex items-center">
-                <div className="w-12 h-12 bg-gradient-to-br from-purple-500 to-pink-500 rounded-xl flex items-center justify-center mr-4 shadow-lg pulse-glow hover:scale-110 transition-transform">
-                  <Briefcase className="w-6 h-6 text-white" />
+              <h3 className="text-3xl font-bold mb-12 dark:text-white text-[#07324f] flex items-center">
+                <div className="w-12 h-12 bg-[#07324f] rounded-xl flex items-center justify-center mr-4 shadow-lg pulse-glow hover:scale-110 transition-transform border border-[#fbad18]/30">
+                  <Briefcase className="w-6 h-6 text-[#fbad18]" />
                 </div>
                 Experience
               </h3>
@@ -133,25 +133,25 @@ const Resume = () => {
                 {experience.map((exp, index) => (
                   <div
                     key={index}
-                    className="relative pl-10 border-l-2 border-purple-500/30 dark:border-purple-400/30 stagger-item hover-glow group"
+                    className="relative pl-10 border-l-2 border-[#07324f]/30 dark:border-[#fbad18]/30 stagger-item hover-glow group"
                   >
-                    <div className="absolute -left-[9px] top-0 w-4 h-4 bg-gradient-to-br from-purple-500 to-pink-500 rounded-full shadow-lg group-hover:scale-150 group-hover:shadow-xl transition-all duration-300"></div>
+                    <div className="absolute -left-[9px] top-0 w-4 h-4 bg-[#fbad18] rounded-full shadow-lg group-hover:scale-150 group-hover:shadow-xl transition-all duration-300 border-2 border-[#07324f]"></div>
                     <div className="mb-3">
-                      <span className="text-sm font-bold text-purple-600 dark:text-purple-400 uppercase tracking-wider">
+                      <span className="text-sm font-bold text-[#d99006] dark:text-[#fbad18] uppercase tracking-wider">
                         {exp.year}
                       </span>
                     </div>
                     <h4 className="text-xl font-bold mb-2 dark:text-white text-gray-900">
                       {exp.position}
                     </h4>
-                    <p className="text-purple-600 dark:text-purple-400 font-semibold mb-3">
+                    <p className="text-[#07324f] dark:text-[#fbad18] font-semibold mb-3">
                       {exp.company}
                     </p>
                     {Array.isArray(exp.description) ? (
                       <ul className="space-y-2 text-gray-600 dark:text-gray-400 leading-relaxed text-sm">
                         {exp.description.map((item, i) => (
                           <li key={i} className="flex items-start gap-2">
-                            <span className="text-purple-500 dark:text-purple-400 font-bold mt-0.5">•</span>
+                            <span className="text-[#fbad18] font-bold mt-0.5">•</span>
                             <span>{item}</span>
                           </li>
                         ))}

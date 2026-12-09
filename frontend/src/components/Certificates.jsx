@@ -86,8 +86,8 @@ const Certificates = () => {
                      </h3>
                   </div>
                   <div className="mb-4 flex flex-wrap items-center gap-y-1 text-sm">
-                     <span className="inline-flex items-center font-semibold text-indigo-600 dark:text-indigo-400">
-                        <Award className="w-4 h-4 mr-1 text-indigo-500" />
+                     <span className="inline-flex items-center font-semibold text-[#07324f] dark:text-[#fbad18]">
+                        <Award className="w-4 h-4 mr-1 text-[#fbad18]" />
                         {cert.issuer}
                      </span>
                      <span className="mx-2 text-gray-300 dark:text-gray-600">•</span>
@@ -108,7 +108,7 @@ const Certificates = () => {
                         href={cert.link}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-center text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300 transition-colors group/link"
+                        className="flex items-center text-sm font-semibold text-[#07324f] dark:text-[#fbad18] hover:text-[#fbad18] dark:hover:text-[#ffc145] transition-colors group/link"
                       >
                         <ExternalLink className="w-4 h-4 mr-1.5 group-hover/link:scale-110 transition-transform" />
                         View Certificate

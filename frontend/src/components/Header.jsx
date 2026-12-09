@@ -50,13 +50,13 @@ const Header = ({ darkMode, toggleDarkMode }) => {
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         isScrolled
-          ? 'shadow-lg backdrop-blur-xl bg-white/95 dark:bg-[#0a0a12]/95 border-b border-indigo-100/70 dark:border-indigo-500/20 py-2.5'
+          ? 'shadow-lg backdrop-blur-xl bg-white/95 dark:bg-[#0a0a12]/95 border-b border-[#07324f]/15 dark:border-[#fbad18]/20 py-2.5'
           : 'backdrop-blur-md bg-white/80 dark:bg-[#0a0a12]/85 border-b border-gray-200/50 dark:border-white/[0.08] py-3.5'
       }`}
     >
       {/* ── Scroll-progress bar ── */}
       <div
-        className="absolute top-0 left-0 h-[2.5px] bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 transition-all duration-100 z-50 shadow-sm shadow-indigo-500/50"
+        className="absolute top-0 left-0 h-[2.5px] bg-gradient-to-r from-[#07324f] via-[#0d4b75] to-[#fbad18] transition-all duration-100 z-50 shadow-sm shadow-[#fbad18]/40"
         style={{ width: `${scrollProgress}%` }}
       />
 
@@ -68,11 +68,11 @@ const Header = ({ darkMode, toggleDarkMode }) => {
             onClick={() => scrollToSection('home')}
             className="cursor-pointer flex items-center gap-3 group select-none"
           >
-            {/* Animated gradient square */}
-            <div className="relative w-10 h-10 rounded-xl overflow-hidden shadow-md group-hover:shadow-indigo-500/40 transition-shadow duration-300 ring-1 ring-white/20">
-              <div className="absolute inset-0 bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 group-hover:from-indigo-400 group-hover:to-pink-400 transition-all duration-500" />
+            {/* Animated brand square */}
+            <div className="relative w-10 h-10 rounded-xl overflow-hidden shadow-md group-hover:shadow-[#fbad18]/35 transition-shadow duration-300 ring-1 ring-[#fbad18]/40">
+              <div className="absolute inset-0 bg-gradient-to-br from-[#07324f] to-[#0d4b75] group-hover:from-[#0b4870] group-hover:to-[#07324f] transition-all duration-500" />
               <div className="absolute inset-0 flex items-center justify-center">
-                <span className="text-white font-black text-sm tracking-tight">MY</span>
+                <span className="text-[#fbad18] font-black text-sm tracking-tight">MY</span>
               </div>
               {/* Shine sweep */}
               <div className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 bg-gradient-to-r from-transparent via-white/35 to-transparent skew-x-12" />
@@ -80,10 +80,10 @@ const Header = ({ darkMode, toggleDarkMode }) => {
 
             {/* Name */}
             <div className="leading-tight">
-              <span className={`block text-[15px] font-black tracking-tight ${darkMode ? 'text-white' : 'text-gray-900'}`}>
+              <span className={`block text-[15px] font-black tracking-tight ${darkMode ? 'text-white' : 'text-[#07324f]'}`}>
                 Marelign Yimer
               </span>
-              <span className="block text-[11px] font-semibold tracking-wider uppercase bg-gradient-to-r from-indigo-500 to-purple-500 bg-clip-text text-transparent">
+              <span className="block text-[11px] font-bold tracking-wider uppercase text-[#d99006] dark:text-[#fbad18]">
                 Full-Stack Dev
               </span>
             </div>
@@ -106,16 +106,16 @@ const Header = ({ darkMode, toggleDarkMode }) => {
                     className={`relative px-3.5 py-1.5 text-xs sm:text-sm font-semibold rounded-xl transition-all duration-200 cursor-pointer ${
                       isActive
                         ? darkMode
-                          ? 'bg-indigo-600/25 text-indigo-300 border border-indigo-500/30 shadow-sm'
-                          : 'bg-white text-indigo-600 border border-indigo-100 shadow-sm'
+                          ? 'bg-[#07324f]/80 text-[#fbad18] border border-[#fbad18]/40 shadow-sm'
+                          : 'bg-white text-[#07324f] border border-[#fbad18]/60 shadow-sm'
                         : darkMode
-                          ? 'text-gray-200 hover:text-white hover:bg-white/[0.08]'
-                          : 'text-gray-700 hover:text-gray-950 hover:bg-white/60'
+                          ? 'text-gray-200 hover:text-[#fbad18] hover:bg-white/[0.08]'
+                          : 'text-gray-700 hover:text-[#07324f] hover:bg-white/70'
                     }`}
                   >
                     <span className="relative z-10 flex items-center gap-1.5">
                       {isActive && (
-                        <span className="w-1.5 h-1.5 rounded-full bg-indigo-500 animate-pulse" />
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#fbad18] animate-pulse" />
                       )}
                       {link.label}
                     </span>
@@ -127,13 +127,13 @@ const Header = ({ darkMode, toggleDarkMode }) => {
             {/* Hire Me pill */}
             <button
               onClick={() => scrollToSection('contact')}
-              className="relative ml-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-white overflow-hidden group shadow-md shadow-indigo-500/20 hover:shadow-indigo-500/40 transition-all duration-300 hover:-translate-y-0.5 cursor-pointer"
+              className="relative ml-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-[#07324f] overflow-hidden group shadow-md shadow-[#fbad18]/25 hover:shadow-[#fbad18]/45 transition-all duration-300 hover:-translate-y-0.5 cursor-pointer"
             >
-              <span className="absolute inset-0 bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 group-hover:from-indigo-500 group-hover:to-pink-500 transition-all duration-300" />
+              <span className="absolute inset-0 bg-[#fbad18] group-hover:bg-[#ffc145] transition-all duration-300" />
               {/* Shimmer */}
-              <span className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 bg-gradient-to-r from-transparent via-white/25 to-transparent skew-x-12" />
+              <span className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 bg-gradient-to-r from-transparent via-white/35 to-transparent skew-x-12" />
               <span className="relative z-10 flex items-center gap-1.5">
-                <Sparkles className="w-3.5 h-3.5 text-amber-300" />
+                <Sparkles className="w-3.5 h-3.5 text-[#07324f]" />
                 Hire Me
               </span>
             </button>
@@ -143,8 +143,8 @@ const Header = ({ darkMode, toggleDarkMode }) => {
               onClick={toggleDarkMode}
               className={`ml-1 w-9 h-9 rounded-xl flex items-center justify-center transition-all duration-300 border cursor-pointer ${
                 darkMode
-                  ? 'bg-gray-800/90 border-gray-700 text-amber-300 hover:bg-gray-700 hover:text-amber-200 shadow-sm'
-                  : 'bg-white border-gray-200 text-gray-700 hover:bg-gray-100 hover:text-gray-950 shadow-sm'
+                  ? 'bg-gray-800/90 border-gray-700 text-[#fbad18] hover:bg-gray-700 hover:text-[#ffc145] shadow-sm'
+                  : 'bg-white border-gray-200 text-[#07324f] hover:bg-gray-100 hover:text-[#07324f] shadow-sm'
               }`}
               aria-label="Toggle dark mode"
               title={darkMode ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
@@ -163,8 +163,8 @@ const Header = ({ darkMode, toggleDarkMode }) => {
               onClick={toggleDarkMode}
               className={`w-9 h-9 rounded-xl flex items-center justify-center transition-all duration-200 border cursor-pointer ${
                 darkMode
-                  ? 'bg-gray-800 border-gray-700 text-amber-300'
-                  : 'bg-white border-gray-200 text-gray-700'
+                  ? 'bg-gray-800 border-gray-700 text-[#fbad18]'
+                  : 'bg-white border-gray-200 text-[#07324f]'
               }`}
               aria-label="Toggle dark mode"
             >
@@ -200,16 +200,16 @@ const Header = ({ darkMode, toggleDarkMode }) => {
                   className={`flex items-center justify-between w-full text-left py-2.5 px-3.5 rounded-xl text-sm font-semibold transition-all duration-200 cursor-pointer ${
                     isActive
                       ? darkMode
-                        ? 'bg-indigo-600/20 text-indigo-300 border border-indigo-500/30'
-                        : 'bg-indigo-50 text-indigo-600 border border-indigo-100'
+                        ? 'bg-[#07324f]/80 text-[#fbad18] border border-[#fbad18]/40'
+                        : 'bg-[#07324f]/5 text-[#07324f] border border-[#fbad18]/60'
                       : darkMode
-                        ? 'text-gray-200 hover:text-white hover:bg-white/[0.06]'
-                        : 'text-gray-700 hover:text-gray-950 hover:bg-gray-100'
+                        ? 'text-gray-200 hover:text-[#fbad18] hover:bg-white/[0.06]'
+                        : 'text-gray-700 hover:text-[#07324f] hover:bg-gray-100'
                   }`}
                 >
                   <span>{link.label}</span>
                   {isActive && (
-                    <span className="w-2 h-2 rounded-full bg-indigo-500" />
+                    <span className="w-2 h-2 rounded-full bg-[#fbad18]" />
                   )}
                 </button>
               )
@@ -218,9 +218,9 @@ const Header = ({ darkMode, toggleDarkMode }) => {
             {/* Mobile Hire Me */}
             <button
               onClick={() => scrollToSection('contact')}
-              className="w-full mt-2 py-2.5 px-4 rounded-xl text-sm font-bold text-white bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 flex items-center justify-center gap-2 shadow-md cursor-pointer"
+              className="w-full mt-2 py-2.5 px-4 rounded-xl text-sm font-bold text-[#07324f] bg-[#fbad18] hover:bg-[#ffc145] flex items-center justify-center gap-2 shadow-md cursor-pointer"
             >
-              <Sparkles className="w-4 h-4 text-amber-300 animate-pulse" />
+              <Sparkles className="w-4 h-4 text-[#07324f] animate-pulse" />
               Hire Me
             </button>
           </div>

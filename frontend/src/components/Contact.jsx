@@ -141,8 +141,8 @@ const Contact = () => {
     >
       {/* Ambient blobs */}
       <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-400 rounded-full mix-blend-multiply filter blur-3xl opacity-[0.06]" />
-        <div className="absolute bottom-0 left-0 w-96 h-96 bg-purple-400 rounded-full mix-blend-multiply filter blur-3xl opacity-[0.06]" />
+        <div className="absolute top-0 right-0 w-96 h-96 bg-[#07324f] rounded-full mix-blend-multiply filter blur-3xl opacity-[0.06]" />
+        <div className="absolute bottom-0 left-0 w-96 h-96 bg-[#fbad18] rounded-full mix-blend-multiply filter blur-3xl opacity-[0.06]" />
       </div>
 
       <div className="container mx-auto px-6 lg:px-8 relative z-10">
@@ -150,17 +150,17 @@ const Contact = () => {
 
           {/* Header */}
           <div className="text-center mb-16">
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gray-100 dark:bg-gray-800/60 text-sm font-medium text-gray-600 dark:text-gray-400 mb-6 border border-gray-200 dark:border-gray-700/50 backdrop-blur-sm">
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#07324f]/[0.06] dark:bg-[#07324f]/40 text-sm font-medium text-[#07324f] dark:text-[#fbad18] mb-6 border border-[#07324f]/15 dark:border-[#fbad18]/30 backdrop-blur-sm">
               <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-indigo-400 opacity-75" />
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-indigo-500" />
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#fbad18] opacity-75" />
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-[#fbad18]" />
               </span>
               Open to Opportunities
             </div>
 
-            <h2 className="text-4xl md:text-5xl lg:text-6xl font-extrabold mb-4 dark:text-white text-gray-900 tracking-tight">
+            <h2 className="text-4xl md:text-5xl lg:text-6xl font-extrabold mb-4 dark:text-white text-[#07324f] tracking-tight">
               Get In{' '}
-              <span className="bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">
+              <span className="gradient-text">
                 Touch
               </span>
             </h2>
@@ -175,10 +175,10 @@ const Contact = () => {
             {contactDetails.map((item) => (
               <div
                 key={item.label}
-                className="bg-white dark:bg-gray-800/30 rounded-2xl p-6 border border-gray-200 dark:border-gray-700/50 backdrop-blur-sm shadow-md hover:shadow-xl hover:border-indigo-400 dark:hover:border-indigo-500 transition-all duration-300 group"
+                className="bg-white dark:bg-gray-800/30 rounded-2xl p-6 border border-gray-200 dark:border-gray-700/50 backdrop-blur-sm shadow-md hover:shadow-xl hover:border-[#fbad18] dark:hover:border-[#fbad18] transition-all duration-300 group"
               >
-                <div className="w-12 h-12 bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 rounded-xl flex items-center justify-center mb-4 shadow-lg group-hover:scale-110 group-hover:rotate-6 transition-all duration-300">
-                  <item.Icon className="w-6 h-6 text-white" />
+                <div className="w-12 h-12 bg-[#07324f] rounded-xl flex items-center justify-center mb-4 shadow-lg group-hover:scale-110 group-hover:rotate-6 transition-all duration-300 border border-[#fbad18]/30">
+                  <item.Icon className="w-6 h-6 text-[#fbad18]" />
                 </div>
                 <h4 className="font-bold text-gray-900 dark:text-white text-base mb-1">
                   {item.label}
@@ -186,7 +186,7 @@ const Contact = () => {
                 {item.href ? (
                   <a
                     href={item.href}
-                    className="text-sm text-gray-500 dark:text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors break-all"
+                    className="text-sm text-gray-500 dark:text-gray-400 hover:text-[#07324f] dark:hover:text-[#fbad18] transition-colors break-all"
                   >
                     {item.value}
                   </a>
@@ -210,7 +210,7 @@ const Contact = () => {
                     required
                     value={formData.name}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 rounded-xl border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-900/50 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent outline-none transition-all"
+                    className="w-full px-4 py-3 rounded-xl border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-900/50 text-gray-900 dark:text-white focus:ring-2 focus:ring-[#fbad18] focus:border-transparent outline-none transition-all"
                     placeholder="John Doe"
                   />
                 </div>
@@ -222,7 +222,7 @@ const Contact = () => {
                     required
                     value={formData.email}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 rounded-xl border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-900/50 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent outline-none transition-all"
+                    className="w-full px-4 py-3 rounded-xl border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-900/50 text-gray-900 dark:text-white focus:ring-2 focus:ring-[#fbad18] focus:border-transparent outline-none transition-all"
                     placeholder="john@example.com"
                   />
                 </div>
@@ -235,7 +235,7 @@ const Contact = () => {
                   name="phone"
                   value={formData.phone}
                   onChange={handleChange}
-                  className="w-full px-4 py-3 rounded-xl border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-900/50 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent outline-none transition-all"
+                  className="w-full px-4 py-3 rounded-xl border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-900/50 text-gray-900 dark:text-white focus:ring-2 focus:ring-[#fbad18] focus:border-transparent outline-none transition-all"
                   placeholder="+1 234 567 890"
                 />
               </div>
@@ -248,7 +248,7 @@ const Contact = () => {
                   rows="4"
                   value={formData.message}
                   onChange={handleChange}
-                  className="w-full px-4 py-3 rounded-xl border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-900/50 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent outline-none transition-all resize-none"
+                  className="w-full px-4 py-3 rounded-xl border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-900/50 text-gray-900 dark:text-white focus:ring-2 focus:ring-[#fbad18] focus:border-transparent outline-none transition-all resize-none"
                   placeholder="How can I help you?"
                 ></textarea>
               </div>
@@ -257,7 +257,7 @@ const Contact = () => {
                 <button
                   type="submit"
                   disabled={status === 'sending'}
-                  className="px-8 py-4 bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-bold rounded-xl shadow-lg hover:shadow-indigo-500/30 hover:-translate-y-1 transition-all duration-300 disabled:opacity-70 disabled:cursor-not-allowed disabled:transform-none w-full md:w-auto min-w-[200px]"
+                  className="px-8 py-4 bg-[#fbad18] hover:bg-[#ffc145] text-[#07324f] font-bold rounded-xl shadow-lg hover:shadow-[#fbad18]/30 hover:-translate-y-1 transition-all duration-300 disabled:opacity-70 disabled:cursor-not-allowed disabled:transform-none w-full md:w-auto min-w-[200px] cursor-pointer"
                 >
                   {status === 'sending' ? (
                     <span className="flex items-center justify-center gap-2">
@@ -302,7 +302,7 @@ const Contact = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={s.label}
-                className="group w-14 h-14 rounded-2xl border border-gray-200 dark:border-gray-700/50 bg-white dark:bg-gray-800/30 flex items-center justify-center text-gray-500 dark:text-gray-400 hover:bg-gradient-to-br hover:from-indigo-500 hover:to-purple-600 hover:text-white hover:border-transparent hover:shadow-lg hover:scale-110 transition-all duration-300"
+                className="group w-14 h-14 rounded-2xl border border-gray-200 dark:border-gray-700/50 bg-white dark:bg-gray-800/30 flex items-center justify-center text-[#07324f] dark:text-gray-400 hover:bg-[#07324f] hover:text-[#fbad18] dark:hover:bg-[#fbad18] dark:hover:text-[#07324f] hover:border-transparent hover:shadow-lg hover:scale-110 transition-all duration-300"
               >
                 <s.Icon className="w-5 h-5 group-hover:scale-110 transition-transform" />
               </a>
@@ -311,7 +311,7 @@ const Contact = () => {
 
           {/* CTA note */}
           <p className="text-center text-sm text-gray-400 dark:text-gray-600 mt-10">
-            I typically respond within <span className="text-indigo-500 font-semibold">24 hours</span>.
+            I typically respond within <span className="text-[#d99006] dark:text-[#fbad18] font-semibold">24 hours</span>.
           </p>
         </div>
       </div>

@@ -3,8 +3,14 @@
    ========================================================================== */
 
 :root {
-  --font-sans-main: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  --font-sans-main: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-mono-main: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --brand-primary: #07324f;
+  --brand-primary-light: #0d4b75;
+  --brand-primary-dark: #041e30;
+  --brand-accent: #fbad18;
+  --brand-accent-hover: #e59907;
 }
 
 *,
@@ -59,7 +65,7 @@ pre {
 
 /* Modern Headings */
 h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-sans-main);
+  font-family: var(--font-display);
   letter-spacing: -0.025em;
   font-weight: 700;
   line-height: 1.2;
@@ -67,6 +73,7 @@ h1, h2, h3, h4, h5, h6 {
 
 h1 {
   letter-spacing: -0.035em;
+  font-weight: 800;
 }
 
 /* Form controls polish */
@@ -102,25 +109,25 @@ textarea::placeholder {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #6366f1 0%, #8b5cf6 100%);
+  background: linear-gradient(180deg, #07324f 0%, #fbad18 100%);
   border-radius: 9999px;
   border: 2px solid transparent;
   background-clip: padding-box;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(180deg, #4f46e5 0%, #7c3aed 100%);
+  background: linear-gradient(180deg, #0b4870 0%, #e59907 100%);
   background-clip: padding-box;
 }
 
 /* Selection */
 ::selection {
-  background: rgba(99, 102, 241, 0.25);
-  color: inherit;
+  background: rgba(251, 173, 24, 0.28);
+  color: #07324f;
 }
 
 .dark ::selection {
-  background: rgba(129, 140, 248, 0.35);
+  background: rgba(251, 173, 24, 0.32);
   color: #ffffff;
 }
 
@@ -131,7 +138,7 @@ a, button {
 
 /* Focus styles */
 *:focus-visible {
-  outline: 2px solid #6366f1;
+  outline: 2px solid #fbad18;
   outline-offset: 2px;
 }
 

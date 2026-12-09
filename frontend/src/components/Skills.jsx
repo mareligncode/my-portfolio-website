@@ -73,8 +73,8 @@ const Skills = () => {
                 style={{ animationDelay: `${index * 0.1}s` }}
               >
                 <div className="text-center mb-8">
-                  <div className="w-16 h-16 mx-auto mb-5 bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 rounded-2xl flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300">
-                    <category.Icon className="w-8 h-8 text-white" />
+                  <div className="w-16 h-16 mx-auto mb-5 bg-[#07324f] rounded-2xl flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300 border border-[#fbad18]/30">
+                    <category.Icon className="w-8 h-8 text-[#fbad18]" />
                   </div>
                   <h3 className="text-xl font-bold dark:text-white text-gray-900">
                     {category.title}
@@ -84,7 +84,7 @@ const Skills = () => {
                 <div className="space-y-5">
                   {category.skills.map((skill, sIdx) => (
                     skill.isHeader ? (
-                      <h4 key={`header-${sIdx}`} className="text-sm font-bold uppercase tracking-wider text-indigo-500 dark:text-indigo-400 mt-6 mb-2">
+                      <h4 key={`header-${sIdx}`} className="text-sm font-bold uppercase tracking-wider text-[#d99006] dark:text-[#fbad18] mt-6 mb-2">
                         {skill.name}
                       </h4>
                     ) : (
@@ -99,7 +99,7 @@ const Skills = () => {
                         </div>
                         <div className="w-full h-2.5 bg-gray-200/50 dark:bg-gray-800/50 rounded-full overflow-hidden">
                           <div
-                            className="h-full bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 rounded-full transition-all duration-1000 ease-out"
+                            className="h-full bg-gradient-to-r from-[#07324f] to-[#fbad18] rounded-full transition-all duration-1000 ease-out"
                             style={{ width: `${skill.level}%` }}
                           ></div>
                         </div>

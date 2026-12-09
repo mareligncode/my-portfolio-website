@@ -105,7 +105,7 @@ const AIChatBot = () => {
     return text.split('\n').map((line, i) => {
       // Section headers
       if (line.startsWith('### ')) {
-        return <p key={i} className="font-bold text-indigo-600 dark:text-indigo-400 text-sm mt-3 mb-1">{line.slice(4)}</p>
+        return <p key={i} className="font-bold text-[#07324f] dark:text-[#fbad18] text-sm mt-3 mb-1">{line.slice(4)}</p>
       }
       if (line.startsWith('## ')) {
         return <p key={i} className="font-bold text-gray-900 dark:text-white text-sm mt-2 mb-0.5">{line.slice(3)}</p>
@@ -135,7 +135,7 @@ const AIChatBot = () => {
             if (seg.type === 'bold') return <strong key={si} className="font-semibold text-gray-900 dark:text-gray-100">{seg.content}</strong>
             if (seg.type === 'link') return (
               <a key={si} href={seg.href} target="_blank" rel="noopener noreferrer"
-                className="inline-flex items-center gap-0.5 text-indigo-500 dark:text-indigo-400 font-medium underline hover:text-indigo-700 transition-colors">
+                className="inline-flex items-center gap-0.5 text-[#07324f] dark:text-[#fbad18] font-semibold underline hover:text-[#fbad18] dark:hover:text-[#ffc145] transition-colors">
                 {seg.text}<ExternalLink className="w-2.5 h-2.5 ml-0.5" />
               </a>
             )
@@ -153,22 +153,22 @@ const AIChatBot = () => {
         <div className="fixed bottom-6 right-6 z-50 group">
           {/* Hover tooltip */}
           <div className="absolute right-full mr-4 top-1/2 -translate-y-1/2 hidden sm:flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap shadow-2xl opacity-0 group-hover:opacity-100 transition-all duration-300 pointer-events-none translate-x-3 group-hover:translate-x-0"
-            style={{ background: 'linear-gradient(135deg,#1e1b4b,#4c1d95)', color: '#e0e7ff' }}>
-            <Sparkles className="w-3.5 h-3.5 text-yellow-300 animate-pulse" />
+            style={{ background: '#07324f', color: '#ffffff', border: '1px solid rgba(251,173,24,0.35)' }}>
+            <Sparkles className="w-3.5 h-3.5 text-[#fbad18] animate-pulse" />
             Ask Marelign's AI Assistant
-            <div className="absolute right-[-5px] top-1/2 -translate-y-1/2 w-2.5 h-2.5 rotate-45" style={{ background: '#4c1d95' }} />
+            <div className="absolute right-[-5px] top-1/2 -translate-y-1/2 w-2.5 h-2.5 rotate-45" style={{ background: '#07324f' }} />
           </div>
 
           <button onClick={handleOpen} aria-label="Open AI Portfolio Assistant"
-            className="relative flex items-center justify-center rounded-2xl text-white transition-all duration-300 hover:scale-110 active:scale-95"
-            style={{ width: 60, height: 60, background: 'linear-gradient(135deg,#6366f1 0%,#8b5cf6 50%,#ec4899 100%)', boxShadow: '0 8px 32px rgba(99,102,241,0.45)' }}>
+            className="relative flex items-center justify-center rounded-2xl text-[#fbad18] transition-all duration-300 hover:scale-110 active:scale-95 cursor-pointer"
+            style={{ width: 60, height: 60, background: 'linear-gradient(135deg,#07324f 0%,#0d4b75 100%)', boxShadow: '0 8px 32px rgba(7,50,79,0.45)', border: '1.5px solid rgba(251,173,24,0.5)' }}>
             {/* Outer glow ring */}
-            <div className="absolute inset-0 rounded-2xl animate-ping opacity-20" style={{ background: 'linear-gradient(135deg,#6366f1,#ec4899)' }} />
+            <div className="absolute inset-0 rounded-2xl animate-ping opacity-20" style={{ background: '#fbad18' }} />
             <Bot className="w-7 h-7 relative z-10" />
             {showBadge && (
               <span className="absolute -top-2 -right-2 flex h-5 w-5 z-20">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-pink-400 opacity-75" />
-                <span className="relative flex items-center justify-center rounded-full h-5 w-5 bg-gradient-to-r from-pink-500 to-rose-500 text-[8px] font-black text-white">AI</span>
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#fbad18] opacity-75" />
+                <span className="relative flex items-center justify-center rounded-full h-5 w-5 bg-[#fbad18] text-[8px] font-black text-[#07324f]">AI</span>
               </span>
             )}
           </button>
@@ -180,25 +180,25 @@ const AIChatBot = () => {
         <div className={`fixed bottom-6 right-6 z-50 flex flex-col rounded-3xl overflow-hidden shadow-2xl transition-all duration-300 ${
           isMinimized ? 'w-80 h-16' : 'w-[93vw] sm:w-[440px] max-h-[90vh]'
         }`}
-          style={{ border: '1px solid rgba(99,102,241,0.2)', boxShadow: '0 24px 80px rgba(99,102,241,0.2), 0 0 0 1px rgba(99,102,241,0.1)' }}>
+          style={{ border: '1px solid rgba(7,50,79,0.25)', boxShadow: '0 24px 80px rgba(7,50,79,0.28), 0 0 0 1px rgba(251,173,24,0.18)' }}>
 
           {/* ── Header ── */}
           <div className="flex items-center justify-between px-4 py-3.5 flex-shrink-0 relative overflow-hidden"
-            style={{ background: 'linear-gradient(135deg,#4338ca 0%,#7c3aed 55%,#db2777 100%)' }}>
+            style={{ background: 'linear-gradient(135deg,#07324f 0%,#0b4870 100%)' }}>
             {/* Decorative bg elements */}
-            <div className="absolute -top-8 -left-8 w-28 h-28 rounded-full opacity-15 bg-white" />
+            <div className="absolute -top-8 -left-8 w-28 h-28 rounded-full opacity-10 bg-[#fbad18]" />
             <div className="absolute -bottom-10 right-12 w-32 h-32 rounded-full opacity-10 bg-white" />
-            <div className="absolute top-1 right-24 w-16 h-16 rounded-full opacity-10 bg-pink-300" />
+            <div className="absolute top-1 right-24 w-16 h-16 rounded-full opacity-10 bg-[#fbad18]" />
 
             <div className="flex items-center gap-3 relative z-10">
               {/* Avatar */}
               <div className="relative flex-shrink-0">
                 <div className="w-10 h-10 rounded-xl flex items-center justify-center"
-                  style={{ background: 'rgba(255,255,255,0.2)', backdropFilter: 'blur(12px)', border: '1.5px solid rgba(255,255,255,0.35)' }}>
-                  <Bot className="w-5 h-5 text-white" />
+                  style={{ background: 'rgba(251,173,24,0.18)', backdropFilter: 'blur(12px)', border: '1.5px solid rgba(251,173,24,0.45)' }}>
+                  <Bot className="w-5 h-5 text-[#fbad18]" />
                 </div>
-                <div className="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-emerald-400 border-2 border-indigo-700 flex items-center justify-center">
-                  <div className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
+                <div className="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-[#fbad18] border-2 border-[#07324f] flex items-center justify-center">
+                  <div className="w-1.5 h-1.5 rounded-full bg-[#07324f] animate-pulse" />
                 </div>
               </div>
 
@@ -206,14 +206,14 @@ const AIChatBot = () => {
                 <div className="flex items-center gap-2">
                   <span className="font-bold text-white text-sm tracking-tight">Marelign AI</span>
                   <div className="flex items-center gap-1 px-1.5 py-0.5 rounded-md"
-                    style={{ background: 'rgba(255,255,255,0.2)', border: '1px solid rgba(255,255,255,0.3)' }}>
-                    <Sparkles className="w-2.5 h-2.5 text-yellow-300" />
-                    <span className="text-[9px] font-extrabold tracking-widest uppercase text-yellow-200">RAG</span>
+                    style={{ background: 'rgba(251,173,24,0.2)', border: '1px solid rgba(251,173,24,0.4)' }}>
+                    <Sparkles className="w-2.5 h-2.5 text-[#fbad18]" />
+                    <span className="text-[9px] font-extrabold tracking-widest uppercase text-[#fbad18]">RAG</span>
                   </div>
                 </div>
                 <div className="flex items-center gap-1.5 mt-0.5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                  <span className="text-[10px] text-indigo-100 font-medium">Portfolio Intelligence • Online</span>
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#fbad18] animate-pulse" />
+                  <span className="text-[10px] text-gray-200 font-medium">Portfolio Intelligence • Online</span>
                 </div>
               </div>
             </div>
@@ -244,8 +244,8 @@ const AIChatBot = () => {
                   <div key={msg.id} className={`flex gap-2.5 ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}>
                     {msg.role === 'assistant' && (
                       <div className="w-7 h-7 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5 shadow"
-                        style={{ background: 'linear-gradient(135deg,#6366f1,#8b5cf6)' }}>
-                        <Bot className="w-3.5 h-3.5 text-white" />
+                        style={{ background: '#07324f' }}>
+                        <Bot className="w-3.5 h-3.5 text-[#fbad18]" />
                       </div>
                     )}
                     <div className="max-w-[83%] space-y-1">
@@ -254,13 +254,13 @@ const AIChatBot = () => {
                           ? 'text-white rounded-br-sm'
                           : 'bg-white dark:bg-gray-800/90 text-gray-800 dark:text-gray-200 border border-gray-100 dark:border-gray-700/50 rounded-bl-sm'
                       }`}
-                        style={msg.role === 'user' ? { background: 'linear-gradient(135deg,#6366f1,#7c3aed)' } : {}}>
+                        style={msg.role === 'user' ? { background: 'linear-gradient(135deg,#07324f,#0d4b75)' } : {}}>
                         <div className="space-y-0.5">{renderText(msg.text)}</div>
                       </div>
                       <div className={`flex items-center gap-2 px-1 ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}>
                         <span className="text-[10px] text-gray-400 dark:text-gray-600">{msg.timestamp}</span>
                         {msg.sources?.length > 0 && (
-                          <div className="flex items-center gap-1 text-[10px] text-indigo-400">
+                          <div className="flex items-center gap-1 text-[10px] text-[#d99006] dark:text-[#fbad18]">
                             <Sparkles className="w-2.5 h-2.5" />
                             <span>{msg.sources.slice(0, 2).join(' · ')}</span>
                           </div>
@@ -279,14 +279,14 @@ const AIChatBot = () => {
                 {loading && (
                   <div className="flex gap-2.5 items-end">
                     <div className="w-7 h-7 rounded-lg flex items-center justify-center flex-shrink-0 shadow"
-                      style={{ background: 'linear-gradient(135deg,#6366f1,#8b5cf6)' }}>
-                      <Bot className="w-3.5 h-3.5 text-white" />
+                      style={{ background: '#07324f' }}>
+                      <Bot className="w-3.5 h-3.5 text-[#fbad18]" />
                     </div>
                     <div className="px-4 py-3 rounded-2xl rounded-bl-sm bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700/50 shadow-sm flex items-center gap-3">
                       <div className="flex gap-1 items-end h-4">
                         {[0, 150, 300].map((delay, i) => (
                           <div key={i} className="w-1.5 h-1.5 rounded-full animate-bounce"
-                            style={{ background: ['#6366f1','#8b5cf6','#ec4899'][i], animationDelay: `${delay}ms` }} />
+                            style={{ background: ['#07324f','#0d4b75','#fbad18'][i], animationDelay: `${delay}ms` }} />
                         ))}
                       </div>
                       <span className="text-[11px] text-gray-400 dark:text-gray-500 italic">Searching portfolio data...</span>
@@ -312,22 +312,22 @@ const AIChatBot = () => {
                       className="flex items-center gap-2 px-3 py-2 rounded-xl text-left transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed group/btn border"
                       style={{
                         background: 'white',
-                        borderColor: 'rgba(99,102,241,0.18)',
-                        boxShadow: '0 1px 3px rgba(99,102,241,0.07)',
+                        borderColor: 'rgba(7,50,79,0.18)',
+                        boxShadow: '0 1px 3px rgba(7,50,79,0.07)',
                       }}
                       onMouseEnter={e => {
-                        e.currentTarget.style.background = 'linear-gradient(135deg,#6366f1,#8b5cf6)'
-                        e.currentTarget.style.borderColor = 'transparent'
-                        e.currentTarget.querySelectorAll('span').forEach(s => s.style.color = 'white')
+                        e.currentTarget.style.background = '#07324f'
+                        e.currentTarget.style.borderColor = '#fbad18'
+                        e.currentTarget.querySelectorAll('span').forEach(s => s.style.color = '#fbad18')
                       }}
                       onMouseLeave={e => {
                         e.currentTarget.style.background = 'white'
-                        e.currentTarget.style.borderColor = 'rgba(99,102,241,0.18)'
+                        e.currentTarget.style.borderColor = 'rgba(7,50,79,0.18)'
                         e.currentTarget.querySelectorAll('span').forEach(s => s.style.color = '')
                       }}
                     >
                       <span className="text-base leading-none flex-shrink-0">{prompt.icon}</span>
-                      <span className="text-[11px] font-semibold text-indigo-700 dark:text-indigo-400 leading-tight truncate">
+                      <span className="text-[11px] font-semibold text-[#07324f] dark:text-[#fbad18] leading-tight truncate">
                         {prompt.text}
                       </span>
                     </button>
@@ -341,9 +341,9 @@ const AIChatBot = () => {
                 className="flex items-center gap-2 px-3 py-3 bg-white dark:bg-[#0f0f14] border-t border-gray-100 dark:border-gray-800 flex-shrink-0"
               >
                 <div className="flex-1 flex items-center gap-2 px-3.5 py-2.5 rounded-2xl border transition-all duration-200"
-                  style={{ borderColor: 'rgba(99,102,241,0.2)', background: '#f8f8fc' }}
-                  onFocus={e => e.currentTarget.style.borderColor = '#6366f1'}
-                  onBlur={e => e.currentTarget.style.borderColor = 'rgba(99,102,241,0.2)'}>
+                  style={{ borderColor: 'rgba(7,50,79,0.2)', background: '#f8fafc' }}
+                  onFocus={e => e.currentTarget.style.borderColor = '#fbad18'}
+                  onBlur={e => e.currentTarget.style.borderColor = 'rgba(7,50,79,0.2)'}>
                   <input
                     ref={inputRef}
                     type="text"
@@ -353,13 +353,13 @@ const AIChatBot = () => {
                     disabled={loading}
                     className="flex-1 text-[12px] sm:text-[13px] bg-transparent text-gray-900 dark:text-white outline-none placeholder-gray-400"
                   />
-                  {input.trim() && <ChevronRight className="w-3.5 h-3.5 text-indigo-400 flex-shrink-0" />}
+                  {input.trim() && <ChevronRight className="w-3.5 h-3.5 text-[#fbad18] flex-shrink-0" />}
                 </div>
                 <button
                   type="submit"
                   disabled={!input.trim() || loading}
-                  className="w-10 h-10 rounded-2xl flex items-center justify-center text-white transition-all duration-200 hover:opacity-90 active:scale-95 disabled:opacity-40 flex-shrink-0"
-                  style={{ background: loading ? '#94a3b8' : 'linear-gradient(135deg,#6366f1,#8b5cf6)', boxShadow: '0 4px 14px rgba(99,102,241,0.35)' }}>
+                  className="w-10 h-10 rounded-2xl flex items-center justify-center text-[#07324f] transition-all duration-200 hover:opacity-90 active:scale-95 disabled:opacity-40 flex-shrink-0 cursor-pointer"
+                  style={{ background: loading ? '#94a3b8' : '#fbad18', boxShadow: '0 4px 14px rgba(251,173,24,0.35)' }}>
                   {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
                 </button>
               </form>
@@ -378,11 +378,11 @@ const AIChatBot = () => {
 
       <style>{`
         .dark input { background: transparent !important; color: white !important; }
-        .dark .grid button { background: #1a1a24 !important; border-color: rgba(99,102,241,0.2) !important; }
-        .dark .grid button span:last-child { color: #a5b4fc !important; }
-        .dark .grid button:hover { background: linear-gradient(135deg,#6366f1,#8b5cf6) !important; }
-        .dark .grid button:hover span { color: white !important; }
-        .dark form > div:first-child { background: #1a1a24 !important; }
+        .dark .grid button { background: #0d1926 !important; border-color: rgba(251,173,24,0.2) !important; }
+        .dark .grid button span:last-child { color: #fbad18 !important; }
+        .dark .grid button:hover { background: #07324f !important; }
+        .dark .grid button:hover span { color: #fbad18 !important; }
+        .dark form > div:first-child { background: #0d1926 !important; }
       `}</style>
     </>
   )

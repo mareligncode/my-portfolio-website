@@ -159,7 +159,7 @@ const Projects = () => {
                     {project.techStack.map((tech) => (
                       <span
                         key={tech}
-                        className="px-3 py-1.5 text-xs font-semibold rounded-lg bg-indigo-50 dark:bg-indigo-900/20 text-indigo-700 dark:text-indigo-300 border border-indigo-100 dark:border-indigo-800/50"
+                        className="px-3 py-1.5 text-xs font-semibold rounded-lg bg-[#07324f]/[0.07] dark:bg-[#07324f]/50 text-[#07324f] dark:text-[#fbad18] border border-[#07324f]/15 dark:border-[#fbad18]/25"
                       >
                         {tech}
                       </span>
@@ -173,7 +173,7 @@ const Projects = () => {
                         href={project.github}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-center text-sm font-semibold text-gray-600 dark:text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors group/link"
+                        className="flex items-center text-sm font-semibold text-[#07324f] dark:text-gray-300 hover:text-[#fbad18] dark:hover:text-[#fbad18] transition-colors group/link"
                       >
                         <Github className="w-4 h-4 mr-1.5 group-hover/link:scale-110 transition-transform" />
                         Code
@@ -184,7 +184,7 @@ const Projects = () => {
                         href={project.youtube}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-center text-sm font-semibold text-gray-600 dark:text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors group/link"
+                        className="flex items-center text-sm font-semibold text-[#07324f] dark:text-gray-300 hover:text-[#fbad18] dark:hover:text-[#fbad18] transition-colors group/link"
                       >
                         <Youtube className="w-4 h-4 mr-1.5 group-hover/link:scale-110 transition-transform text-red-500" />
                         Video
@@ -195,7 +195,7 @@ const Projects = () => {
                         href={project.live}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-center text-sm font-semibold text-gray-600 dark:text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors group/link"
+                        className="flex items-center text-sm font-semibold text-[#07324f] dark:text-gray-300 hover:text-[#fbad18] dark:hover:text-[#fbad18] transition-colors group/link"
                       >
                         <ExternalLink className="w-4 h-4 mr-1.5 group-hover/link:scale-110 transition-transform" />
                         Live Demo
