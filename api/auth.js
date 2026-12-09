@@ -9,8 +9,8 @@ export default async function handler(req, res) {
   applyCors(res, 'GET,OPTIONS,POST')
   if (req.method === 'OPTIONS') return res.status(200).end()
 
-  const adminUser = process.env.ADMIN_USERNAME || 'admin'
-  const adminPass = process.env.ADMIN_PASSWORD
+  const adminUser = (process.env.ADMIN_USERNAME || 'admin').trim()
+  const adminPass = process.env.ADMIN_PASSWORD ? process.env.ADMIN_PASSWORD.trim() : ''
 
   if (req.method === 'GET') {
     const user = requireAdmin(req)
