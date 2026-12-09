@@ -325,9 +325,9 @@ export async function askPortfolioAI(userMessage, conversationHistory = []) {
     console.warn('Serverless endpoint fetch error:', netErr)
   }
 
-  // 2. Try Client-side Gemini API key (if set in Vite env)
+  // 2. Try Client-side Gemini API key (if set in Vite env - AIzaSy keys only)
   const clientKey = import.meta.env?.VITE_GEMINI_API_KEY
-  if (clientKey && (clientKey.startsWith('AIzaSy') || clientKey.startsWith('AQ.') || clientKey.length > 25)) {
+  if (clientKey && clientKey.startsWith('AIzaSy')) {
     const modelsToTry = [
       'gemini-2.5-flash',
       'gemini-2.5-flash-lite',
