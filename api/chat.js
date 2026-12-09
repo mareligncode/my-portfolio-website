@@ -112,31 +112,35 @@ User Query: ${message}`
 
     if (apiKey.startsWith('AQ.')) {
       // Vertex AI Express Mode key (AQ.*)
+      const apiVersions = ['v1', 'v1beta1']
       for (const modelName of modelsToTry) {
-        try {
-          const endpoint = `https://aiplatform.googleapis.com/v1/publishers/google/models/${modelName}:generateContent?key=${encodeURIComponent(apiKey)}`
-          const vertexRes = await fetch(endpoint, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              contents: [{ role: 'user', parts: [{ text: systemPrompt }] }],
-            }),
-          })
-          const vertexData = await vertexRes.json()
-          if (!vertexRes.ok) {
-            throw new Error(vertexData?.error?.message || `Vertex AI HTTP ${vertexRes.status}`)
+        if (reply) break
+        for (const version of apiVersions) {
+          try {
+            const endpoint = `https://aiplatform.googleapis.com/${version}/publishers/google/models/${modelName}:generateContent?key=${encodeURIComponent(apiKey)}`
+            const vertexRes = await fetch(endpoint, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                contents: [{ role: 'user', parts: [{ text: systemPrompt }] }],
+              }),
+            })
+            const vertexData = await vertexRes.json()
+            if (!vertexRes.ok) {
+              throw new Error(vertexData?.error?.message || `Vertex AI HTTP ${vertexRes.status}`)
+            }
+            const text = vertexData?.candidates?.[0]?.content?.parts
+              ?.map((p) => p.text || '')
+              .join('')
+              .trim()
+            if (text) {
+              reply = text
+              break
+            }
+          } catch (err) {
+            console.warn(`Vertex ${version} model ${modelName} failed:`, err.message)
+            lastError = err
           }
-          const text = vertexData?.candidates?.[0]?.content?.parts
-            ?.map((p) => p.text || '')
-            .join('')
-            .trim()
-          if (text) {
-            reply = text
-            break
-          }
-        } catch (err) {
-          console.warn(`Vertex model ${modelName} failed:`, err.message)
-          lastError = err
         }
       }
     } else {
