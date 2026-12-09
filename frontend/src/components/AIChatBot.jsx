@@ -160,17 +160,12 @@ const AIChatBot = () => {
           </div>
 
           <button onClick={handleOpen} aria-label="Open AI Portfolio Assistant"
-            className="relative flex items-center justify-center rounded-2xl text-[#fbad18] transition-all duration-300 hover:scale-110 active:scale-95 cursor-pointer"
-            style={{ width: 60, height: 60, background: 'linear-gradient(135deg,#07324f 0%,#0d4b75 100%)', boxShadow: '0 8px 32px rgba(7,50,79,0.45)', border: '1.5px solid rgba(251,173,24,0.5)' }}>
+            className="relative flex items-center justify-center gap-1.5 rounded-2xl text-[#fbad18] transition-all duration-300 hover:scale-110 active:scale-95 cursor-pointer px-3.5"
+            style={{ minWidth: 64, height: 52, background: 'linear-gradient(135deg,#07324f 0%,#0d4b75 100%)', boxShadow: '0 8px 32px rgba(7,50,79,0.45)', border: '1.5px solid rgba(251,173,24,0.5)' }}>
             {/* Outer glow ring */}
             <div className="absolute inset-0 rounded-2xl animate-ping opacity-20" style={{ background: '#fbad18' }} />
-            <Bot className="w-7 h-7 relative z-10" />
-            {showBadge && (
-              <span className="absolute -top-2 -right-2 flex h-5 w-5 z-20">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#fbad18] opacity-75" />
-                <span className="relative flex items-center justify-center rounded-full h-5 w-5 bg-[#fbad18] text-[8px] font-black text-[#07324f]">AI</span>
-              </span>
-            )}
+            <Send className="w-3.5 h-3.5 relative z-10" />
+            <span className="relative z-10 text-xs font-black tracking-wide whitespace-nowrap">ask me</span>
           </button>
         </div>
       )}
