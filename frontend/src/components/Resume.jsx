@@ -1,5 +1,5 @@
 import { Download, GraduationCap, Briefcase } from 'lucide-react'
-import resume from '../assets/Marelign.pdf'
+import resume from '../assets/marelign yimer.pdf'
 
 const Resume = () => {
   const education = [

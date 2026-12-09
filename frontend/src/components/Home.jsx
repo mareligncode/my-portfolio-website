@@ -9,7 +9,7 @@ import {
   Sparkles
 } from 'lucide-react'
 import { Github, Linkedin, Telegram } from './Icons'
-import resume from '../assets/Marelign.pdf'
+import resume from '../assets/marelign yimer.pdf'
 import CircularCarousel from './CircularCarousel'
 
 // Portfolio project images
