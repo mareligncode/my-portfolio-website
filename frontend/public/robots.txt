@@ -4,7 +4,7 @@ Allow: /
 
 # Exclude backend API routes and internal assets
 Disallow: /api/
-Disallow: /marelign/
+Disallow: /admin/
 
 # Sitemap location
 Sitemap: https://marelign-yimer.vercel.app/sitemap.xml

@@ -16,7 +16,7 @@ import './App.css'
 
 function App() {
   const isMarelignAdminPath = (path) =>
-    path === '/marelign/admin' || path === '/marelign/admin/'
+    path === '/admin/marelign' || path === '/admin/marelign/'
 
   const [isAdminRoute, setIsAdminRoute] = useState(
     () => typeof window !== 'undefined' && isMarelignAdminPath(window.location.pathname)
