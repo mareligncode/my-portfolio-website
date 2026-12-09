@@ -1,6 +1,7 @@
 import { useRef, useEffect } from 'react'
 import { GitBranch, Calendar, Quote, Zap, Code2, Briefcase } from 'lucide-react'
 import photo from '../assets/marelignyimer.jpg'
+import marelign from '../assets/marelign.png'
 
 const About = () => {
   const sectionRef = useRef(null)
@@ -90,7 +91,7 @@ const About = () => {
                 <div className="relative w-full sm:w-[86%] md:w-[72%] lg:w-[68%] max-w-none translate-x-0 md:-translate-x-6 self-end">
                   <div className="relative w-full aspect-[4/5] overflow-hidden rounded-[34px] shadow-[0_28px_70px_rgba(15,23,42,0.18)]">
                     <img
-                      src={photo}
+                      src={marelign}
                       alt="Marelign Yimer — Full-Stack Software Engineer & AI Developer"
                       loading="eager"
                       decoding="async"
