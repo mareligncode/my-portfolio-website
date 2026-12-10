@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 import {
   Lock, LogOut, Save, RotateCcw, Upload, Plus, Trash2, ArrowLeft,
   User, Briefcase, Code2, Award, GraduationCap, CheckCircle2,
-  AlertCircle, Loader2, Sun, Moon, ArrowUp, ArrowDown, FileText,
+  AlertCircle, Loader2, Sun, Moon, ArrowUp, ArrowDown, FileText, BookOpen,
 } from 'lucide-react'
 import { usePortfolio } from '../context/PortfolioContext'
 import { DEFAULT_PORTFOLIO_CONTENT, resolveAsset } from '../data/defaultPortfolioContent'
@@ -364,6 +364,7 @@ const AdminDashboard = ({ darkMode, toggleDarkMode, onExitAdmin }) => {
     { id: 'skills', label: `Skills (${draft.skills.length})`, Icon: Code2 },
     { id: 'resume', label: 'Resume', Icon: GraduationCap },
     { id: 'certificates', label: `Certificates (${draft.certificates.length})`, Icon: Award },
+    { id: 'blogs', label: `Daily Blog (${(draft.blogs || []).length})`, Icon: BookOpen },
   ]
 
   return (
@@ -873,6 +874,203 @@ const AdminDashboard = ({ darkMode, toggleDarkMode, onExitAdmin }) => {
                 </div>
               ))}
             </div>
+          </div>
+        )}
+
+        {/* ── TAB 6: DAILY BLOG ── */}
+        {activeTab === 'blogs' && (
+          <div className="space-y-4">
+            <div className="flex flex-wrap justify-between items-center gap-3">
+              <div>
+                <h2 className="text-lg font-bold text-[#07324f] dark:text-[#fbad18]">Manage Daily Blog</h2>
+                <p className="text-xs text-gray-500 dark:text-gray-400">
+                  Write daily engineering logs, tutorials, or updates. Click &ldquo;Save All Changes&rdquo; to publish.
+                </p>
+              </div>
+              <button
+                onClick={() =>
+                  updateSection('blogs', (l = []) => [
+                    {
+                      id: `blog-${Date.now()}`,
+                      title: 'New Daily Blog Post',
+                      date: new Date().toISOString().slice(0, 10),
+                      category: 'Daily Log',
+                      readTime: '3 min read',
+                      coverImage: 'asset:erp',
+                      tags: ['Engineering', 'Daily Log'],
+                      featured: false,
+                      published: true,
+                      excerpt: 'Short summary of today’s engineering insight or update.',
+                      content: 'Write your full daily post here...\n\n## Key Takeaway\n- Point one\n- Point two',
+                    },
+                    ...l,
+                  ])
+                }
+                className="px-4 py-2 rounded-xl bg-[#07324f] text-[#fbad18] text-xs font-bold flex items-center gap-1.5 cursor-pointer"
+              >
+                <Plus className="w-4 h-4" /> New Daily Post
+              </button>
+            </div>
+
+            {(draft.blogs || []).length === 0 ? (
+              <div className="p-10 rounded-3xl bg-white dark:bg-[#0c111a] border border-gray-200 dark:border-white/10 text-center space-y-2">
+                <BookOpen className="w-8 h-8 mx-auto text-[#fbad18]" />
+                <p className="text-sm font-semibold text-gray-700 dark:text-gray-200">No blog posts yet</p>
+                <p className="text-xs text-gray-500 dark:text-gray-400">Click &ldquo;New Daily Post&rdquo; above to write your first entry.</p>
+              </div>
+            ) : (
+              <div className="space-y-5">
+                {(draft.blogs || []).map((post, idx) => (
+                  <div key={post.id || idx} className="p-5 sm:p-6 rounded-3xl bg-white dark:bg-[#0c111a] border border-gray-200 dark:border-white/10 space-y-4">
+                    <div className="flex flex-wrap justify-between items-center gap-3">
+                      <div className="flex items-center gap-2.5">
+                        <span className="text-xs font-bold text-[#fbad18]">#{idx + 1}</span>
+                        <span className="text-sm font-bold text-gray-900 dark:text-white">{post.title || 'Untitled Post'}</span>
+                        <span
+                          className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                            post.published !== false
+                              ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400'
+                              : 'bg-gray-500/15 text-gray-500'
+                          }`}
+                        >
+                          {post.published !== false ? 'Published' : 'Draft'}
+                        </span>
+                        {post.featured && (
+                          <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#fbad18]/20 text-[#d99006] dark:text-[#fbad18]">
+                            Featured
+                          </span>
+                        )}
+                      </div>
+
+                      <div className="flex items-center gap-2">
+                        <button
+                          onClick={() => moveItem('blogs', idx, -1)}
+                          disabled={idx === 0}
+                          className="p-1.5 rounded-lg border border-gray-200 dark:border-white/10 disabled:opacity-30 cursor-pointer"
+                          title="Move Up"
+                        >
+                          <ArrowUp className="w-3.5 h-3.5" />
+                        </button>
+                        <button
+                          onClick={() => moveItem('blogs', idx, 1)}
+                          disabled={idx === (draft.blogs || []).length - 1}
+                          className="p-1.5 rounded-lg border border-gray-200 dark:border-white/10 disabled:opacity-30 cursor-pointer"
+                          title="Move Down"
+                        >
+                          <ArrowDown className="w-3.5 h-3.5" />
+                        </button>
+                        <button
+                          onClick={() => updateSection('blogs', (l = []) => l.filter((_, i) => i !== idx))}
+                          className="p-1.5 rounded-lg text-red-500 hover:bg-red-500/10 cursor-pointer"
+                          title="Delete Post"
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </button>
+                      </div>
+                    </div>
+
+                    <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                      <div className="sm:col-span-2">
+                        <InputField
+                          label="Post Title"
+                          value={post.title}
+                          onChange={(v) => updateSection('blogs', (l = []) => l.map((b, i) => (i === idx ? { ...b, title: v } : b)))}
+                        />
+                      </div>
+                      <InputField
+                        label="Date"
+                        type="date"
+                        value={post.date}
+                        onChange={(v) => updateSection('blogs', (l = []) => l.map((b, i) => (i === idx ? { ...b, date: v } : b)))}
+                      />
+                      <InputField
+                        label="Read Time"
+                        value={post.readTime}
+                        placeholder="e.g. 4 min read"
+                        onChange={(v) => updateSection('blogs', (l = []) => l.map((b, i) => (i === idx ? { ...b, readTime: v } : b)))}
+                      />
+                    </div>
+
+                    <div className="grid sm:grid-cols-2 gap-3">
+                      <InputField
+                        label="Category"
+                        value={post.category}
+                        placeholder="Engineering, AI & Tech, Daily Log..."
+                        onChange={(v) => updateSection('blogs', (l = []) => l.map((b, i) => (i === idx ? { ...b, category: v } : b)))}
+                      />
+                      <InputField
+                        label="Tags (comma separated)"
+                        value={Array.isArray(post.tags) ? post.tags.join(', ') : ''}
+                        placeholder="React, MongoDB, Architecture"
+                        onChange={(v) =>
+                          updateSection('blogs', (l = []) =>
+                            l.map((b, i) =>
+                              i === idx
+                                ? {
+                                    ...b,
+                                    tags: v
+                                      .split(',')
+                                      .map((t) => t.trim())
+                                      .filter(Boolean),
+                                  }
+                                : b
+                            )
+                          )
+                        }
+                      />
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-6 pt-1">
+                      <label className="inline-flex items-center gap-2 text-xs font-semibold text-gray-700 dark:text-gray-300 cursor-pointer">
+                        <input
+                          type="checkbox"
+                          checked={post.published !== false}
+                          onChange={(e) =>
+                            updateSection('blogs', (l = []) => l.map((b, i) => (i === idx ? { ...b, published: e.target.checked } : b)))
+                          }
+                          className="w-4 h-4 accent-[#fbad18] rounded cursor-pointer"
+                        />
+                        Published (visible on portfolio)
+                      </label>
+                      <label className="inline-flex items-center gap-2 text-xs font-semibold text-gray-700 dark:text-gray-300 cursor-pointer">
+                        <input
+                          type="checkbox"
+                          checked={Boolean(post.featured)}
+                          onChange={(e) =>
+                            updateSection('blogs', (l = []) => l.map((b, i) => (i === idx ? { ...b, featured: e.target.checked } : b)))
+                          }
+                          className="w-4 h-4 accent-[#fbad18] rounded cursor-pointer"
+                        />
+                        Featured Spotlight Post
+                      </label>
+                    </div>
+
+                    <TextAreaField
+                      label="Short Excerpt"
+                      rows={2}
+                      value={post.excerpt}
+                      onChange={(v) => updateSection('blogs', (l = []) => l.map((b, i) => (i === idx ? { ...b, excerpt: v } : b)))}
+                    />
+
+                    <TextAreaField
+                      label='Full Article Content (Use "## Heading" for headings and "- item" for bullets)'
+                      rows={6}
+                      value={post.content}
+                      onChange={(v) => updateSection('blogs', (l = []) => l.map((b, i) => (i === idx ? { ...b, content: v } : b)))}
+                    />
+
+                    <MediaUploader
+                      label="Cover Image"
+                      currentValue={post.coverImage}
+                      fallbackKey="asset:erp"
+                      folder="portfolio/blogs"
+                      token={token}
+                      onUploaded={(url) => updateSection('blogs', (l = []) => l.map((b, i) => (i === idx ? { ...b, coverImage: url } : b)))}
+                    />
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
         )}
       </div>

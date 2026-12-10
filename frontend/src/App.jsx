@@ -6,6 +6,7 @@ import Skills from './components/Skills'
 import Projects from './components/Projects'
 import Resume from './components/Resume'
 import Certificates from './components/Certificates'
+import Blog from './components/Blog'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
 import AIChatBot from './components/AIChatBot'
@@ -133,6 +134,7 @@ function App() {
           <Projects />
           <Resume />
           <Certificates />
+          <Blog />
           <Contact />
           <Footer />
           <AIChatBot />

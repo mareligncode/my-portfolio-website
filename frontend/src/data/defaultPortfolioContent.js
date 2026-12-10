@@ -405,4 +405,67 @@ export const DEFAULT_PORTFOLIO_CONTENT = {
     telegram: 'https://t.me/marelignY',
     facebook: 'https://www.facebook.com/profile.php?id=100070214702976&mibextid=rS40aB7S9Ucbxw6v',
   },
+  blogs: [
+    {
+      id: 'blog-1',
+      title: 'Architecting Scalable Multi-Tenant ERP Systems with the MERN Stack',
+      date: '2026-12-10',
+      category: 'Engineering',
+      readTime: '5 min read',
+      coverImage: 'asset:erp',
+      tags: ['MERN', 'MongoDB', 'System Design', 'ERP'],
+      featured: true,
+      published: true,
+      excerpt:
+        'Lessons learned from designing modular accounting, inventory, and HR pipelines that stay fast and maintainable as enterprise data grows.',
+      content: `Building an enterprise ERP platform from scratch teaches you very quickly that database schema decisions made on day one ripple through every module later.
+
+## 1. Modular Boundaries First
+Instead of tightly coupling inventory, invoicing, and HR into one monolithic service, I structure domain boundaries around clear event contracts. When a sales order is confirmed, inventory reservation and ledger entries stay predictable and auditable.
+
+## 2. Indexing & Aggregation Discipline
+In MongoDB, compound indexes aligned with your most frequent tenant + date-range queries make dashboards feel instantaneous. Paired with lean projections on list endpoints, API response times stay consistently under 80ms.
+
+## 3. Role-Based Access Control
+Enterprise teams need granular permissions without slowing down the UI. Centralizing permission checks in middleware and mirroring capability flags in the React context keeps both security and UX clean.`,
+    },
+    {
+      id: 'blog-2',
+      title: 'Integrating Practical AI Assistants into Production Web Apps',
+      date: '2026-12-08',
+      category: 'AI & Tech',
+      readTime: '4 min read',
+      coverImage: 'asset:ai',
+      tags: ['AI', 'RAG', 'Groq', 'Gemini'],
+      featured: false,
+      published: true,
+      excerpt:
+        'How to combine fast inference, retrieval-augmented context, and graceful fallbacks so an AI assistant actually helps visitors instead of hallucinating.',
+      content: `An AI chatbot on a portfolio or SaaS product is only as useful as the context it receives. Rather than sending generic prompts, grounding responses in structured knowledge gives visitors accurate, instant answers.
+
+## Key Principles I Follow
+- Keep a lightweight client-side or server-side retrieval step so only relevant facts enter the prompt.
+- Always configure a primary fast model with a reliable fallback provider so users never hit a dead end.
+- Design the chat UI to feel native to the brand—clean typography, quick starter prompts, and zero clutter.`,
+    },
+    {
+      id: 'blog-3',
+      title: 'Daily Engineering Log: Why Shipping Small Improvements Beats Waiting for Perfect',
+      date: '2026-12-05',
+      category: 'Daily Log',
+      readTime: '3 min read',
+      coverImage: 'asset:codedeva',
+      tags: ['Productivity', 'Full-Stack', 'Career'],
+      featured: false,
+      published: true,
+      excerpt:
+        'Reflections on maintaining daily momentum across client projects, open-source tooling, and continuous learning.',
+      content: `Consistency compounds faster than intensity. Whether it is refactoring a slow query, polishing a mobile layout, or documenting an API endpoint, shipping one meaningful improvement every day keeps projects alive and sharp.
+
+## My Daily Checklist
+- Review yesterday's commits and note any edge cases left behind.
+- Tackle the hardest architectural or debugging task in the first 90 minutes.
+- Write down one takeaway—turning daily work into reusable knowledge for future builds.`,
+    },
+  ],
 }

@@ -39,6 +39,7 @@ function mergeContent(remote) {
         ? remote.certificates
         : DEFAULT_PORTFOLIO_CONTENT.certificates,
     contact: { ...DEFAULT_PORTFOLIO_CONTENT.contact, ...(remote.contact || {}) },
+    blogs: Array.isArray(remote.blogs) ? remote.blogs : DEFAULT_PORTFOLIO_CONTENT.blogs,
   }
 }
 

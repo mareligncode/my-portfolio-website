@@ -19,7 +19,7 @@ const Header = ({ darkMode, toggleDarkMode }) => {
       setIsScrolled(scrolled > 20)
 
       // Highlight active nav link
-      const sections = ['home', 'about', 'skills', 'projects', 'resume', 'certificates', 'contact']
+      const sections = ['home', 'about', 'skills', 'projects', 'resume', 'certificates', 'blog', 'contact']
       for (let i = sections.length - 1; i >= 0; i--) {
         const el = document.getElementById(sections[i])
         if (el && scrolled >= el.offsetTop - 120) {
@@ -46,6 +46,7 @@ const Header = ({ darkMode, toggleDarkMode }) => {
     { id: 'skills', label: 'Skills' },
     { id: 'projects', label: 'Projects' },
     { id: 'resume', label: 'Resume' },
+    { id: 'blog', label: 'Daily Blog' },
     { id: 'contact', label: 'Contact' },
   ]
 

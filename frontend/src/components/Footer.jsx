@@ -64,6 +64,14 @@ const Footer = () => {
                 </li>
                 <li>
                   <button
+                    onClick={() => scrollToSection('blog')}
+                    className="text-sm hover:text-[#fbad18] transition-colors duration-200 cursor-pointer"
+                  >
+                    Daily Blog
+                  </button>
+                </li>
+                <li>
+                  <button
                     onClick={() => scrollToSection('contact')}
                     className="text-sm hover:text-[#fbad18] transition-colors duration-200 cursor-pointer"
                   >
