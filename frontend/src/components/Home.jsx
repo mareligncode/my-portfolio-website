@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import {
   Layers,
   ArrowRight,
@@ -6,12 +6,15 @@ import {
   Box,
   MousePointerClick,
   Mail,
-  Sparkles
+  Sparkles,
+  Play,
+  RotateCcw
 } from 'lucide-react'
 import { Github, Linkedin, Telegram } from './Icons'
 import CircularCarousel from './CircularCarousel'
 import { usePortfolio } from '../context/PortfolioContext'
 import { resolveAsset } from '../data/defaultPortfolioContent'
+import heroVideo from '../assets/video.mp4'
 
 const Home = ({ darkMode }) => {
   const { content } = usePortfolio()
@@ -38,6 +41,8 @@ const Home = ({ darkMode }) => {
 
   // Carousel interactive preset state
   const [selectedPreset, setSelectedPreset] = useState('cylinder')
+  const [showHeroVideo, setShowHeroVideo] = useState(false)
+  const heroVideoRef = useRef(null)
   const [internalDark, setInternalDark] = useState(() => {
     if (typeof darkMode === 'boolean') return darkMode
     if (typeof document !== 'undefined') return document.documentElement.classList.contains('dark')
@@ -81,6 +86,30 @@ const Home = ({ darkMode }) => {
   }, [darkMode])
 
   const isThemeDark = typeof darkMode === 'boolean' ? darkMode : internalDark
+
+  // Hero transition: show existing hero for 3s, transition to video for 9s, then back
+  useEffect(() => {
+    const durationMs = showHeroVideo ? 9000 : 3000
+    const timer = setTimeout(() => {
+      setShowHeroVideo((prev) => !prev)
+    }, durationMs)
+    return () => clearTimeout(timer)
+  }, [showHeroVideo])
+
+  // Restart and play video smoothly whenever transitioning into video view
+  useEffect(() => {
+    const videoEl = heroVideoRef.current
+    if (!videoEl) return
+    if (showHeroVideo) {
+      videoEl.currentTime = 0
+      const playPromise = videoEl.play()
+      if (playPromise && typeof playPromise.catch === 'function') {
+        playPromise.catch(() => {})
+      }
+    } else {
+      videoEl.pause()
+    }
+  }, [showHeroVideo])
 
   // Typewriter effect
   useEffect(() => {
@@ -156,7 +185,53 @@ const Home = ({ darkMode }) => {
         }}
       />
 
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10 max-w-7xl">
+      {/* ── Hero Video Transition Layer (appears after 3s for 9s) ── */}
+      <div
+        className={`absolute inset-0 z-20 transition-all duration-1000 ease-in-out ${
+          showHeroVideo
+            ? 'opacity-100 scale-100 pointer-events-auto'
+            : 'opacity-0 scale-105 pointer-events-none'
+        }`}
+        aria-hidden={!showHeroVideo}
+      >
+        <video
+          ref={heroVideoRef}
+          src={heroVideo}
+          muted
+          playsInline
+          loop
+          preload="auto"
+          className="w-full h-full object-cover"
+        />
+        {/* Subtle cinematic vignette so controls & header remain crisp */}
+        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-black/40 pointer-events-none" />
+      </div>
+
+      {/* Subtle Hero View Switcher Pill */}
+      <button
+        type="button"
+        onClick={() => setShowHeroVideo((prev) => !prev)}
+        className="absolute bottom-5 right-5 z-30 inline-flex items-center gap-2 px-3.5 py-2 rounded-full text-xs font-bold backdrop-blur-md border border-[#fbad18]/40 bg-[#07324f]/85 text-[#fbad18] hover:bg-[#07324f] shadow-lg transition-all duration-300 cursor-pointer"
+        title={showHeroVideo ? 'Return to Hero Intro' : 'Play Hero Video'}
+      >
+        {showHeroVideo ? (
+          <>
+            <RotateCcw className="w-3.5 h-3.5" />
+            <span>Back to Intro</span>
+          </>
+        ) : (
+          <>
+            <Play className="w-3.5 h-3.5 fill-current" />
+            <span>Watch Reel</span>
+          </>
+        )}
+      </button>
+
+      <div
+        className={`container mx-auto px-4 sm:px-6 lg:px-8 relative z-10 max-w-7xl transition-all duration-1000 ease-in-out ${
+          showHeroVideo ? 'opacity-0 scale-95 pointer-events-none' : 'opacity-100 scale-100'
+        }`}
+      >
         {/* Balanced 2-Column Hero: Left Intro + Right 3D Circular Carousel */}
         <div className="grid lg:grid-cols-12 gap-8 lg:gap-8 items-center">
 
