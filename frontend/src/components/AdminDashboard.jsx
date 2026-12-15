@@ -3,11 +3,13 @@ import {
   Lock, LogOut, Save, RotateCcw, Upload, Plus, Trash2, ArrowLeft,
   User, Briefcase, Code2, Award, GraduationCap, CheckCircle2,
   AlertCircle, Loader2, Sun, Moon, ArrowUp, ArrowDown, FileText, BookOpen,
+  ThumbsUp, ThumbsDown, RefreshCw, Bot,
 } from 'lucide-react'
 import { usePortfolio } from '../context/PortfolioContext'
 import { DEFAULT_PORTFOLIO_CONTENT, resolveAsset } from '../data/defaultPortfolioContent'
 
 const TOKEN_KEY = 'portfolio_admin_token'
+const AI_FEEDBACK_STORAGE_KEY = 'portfolio_ai_feedback'
 
 const readFileAsDataUrl = (file) =>
   new Promise((resolve, reject) => {
@@ -156,6 +158,11 @@ const AdminDashboard = ({ darkMode, toggleDarkMode, onExitAdmin }) => {
   const [saving, setSaving] = useState(false)
   const [banner, setBanner] = useState(null)
 
+  // AI Feedback state
+  const [aiFeedback, setAiFeedback] = useState([])
+  const [feedbackFilter, setFeedbackFilter] = useState('all')
+  const [feedbackLoading, setFeedbackLoading] = useState(false)
+
   useEffect(() => {
     setDraft(structuredClone(content))
   }, [content])
@@ -183,6 +190,84 @@ const AdminDashboard = ({ darkMode, toggleDarkMode, onExitAdmin }) => {
     }
     checkSession()
   }, [token])
+
+  const loadAiFeedback = async () => {
+    setFeedbackLoading(true)
+    let localItems = []
+    try {
+      const raw = JSON.parse(localStorage.getItem(AI_FEEDBACK_STORAGE_KEY) || '[]')
+      if (Array.isArray(raw)) localItems = raw
+    } catch {
+      localItems = []
+    }
+
+    try {
+      const res = await fetch('/api/ai-feedback', {
+        headers: token ? { Authorization: `Bearer ${token}` } : {},
+      })
+      const data = await parseJsonSafe(res)
+      if (res.ok && Array.isArray(data?.items)) {
+        // Merge remote MongoDB items with any unsynced local items
+        const seen = new Set(data.items.map((i) => i.messageId))
+        const merged = [...data.items, ...localItems.filter((i) => !seen.has(i.messageId))]
+        setAiFeedback(merged)
+      } else {
+        setAiFeedback(localItems)
+      }
+    } catch {
+      setAiFeedback(localItems)
+    } finally {
+      setFeedbackLoading(false)
+    }
+  }
+
+  useEffect(() => {
+    if (authenticated && token) {
+      loadAiFeedback()
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [authenticated, token])
+
+  const handleDeleteFeedback = async (messageId) => {
+    setAiFeedback((prev) => prev.filter((item) => item.messageId !== messageId))
+    try {
+      const raw = JSON.parse(localStorage.getItem(AI_FEEDBACK_STORAGE_KEY) || '[]')
+      if (Array.isArray(raw)) {
+        localStorage.setItem(
+          AI_FEEDBACK_STORAGE_KEY,
+          JSON.stringify(raw.filter((item) => item.messageId !== messageId))
+        )
+      }
+    } catch {
+      // ignore
+    }
+    try {
+      await fetch(`/api/ai-feedback?id=${encodeURIComponent(messageId)}`, {
+        method: 'DELETE',
+        headers: { Authorization: `Bearer ${token}` },
+      })
+    } catch {
+      // ignore
+    }
+  }
+
+  const handleClearFeedback = async () => {
+    if (!window.confirm('Clear all AI feedback history?')) return
+    setAiFeedback([])
+    try {
+      localStorage.removeItem(AI_FEEDBACK_STORAGE_KEY)
+    } catch {
+      // ignore
+    }
+    try {
+      await fetch('/api/ai-feedback?all=true', {
+        method: 'DELETE',
+        headers: { Authorization: `Bearer ${token}` },
+      })
+    } catch {
+      // ignore
+    }
+  }
 
   const handleLogin = async (e) => {
     e.preventDefault()
@@ -365,6 +450,7 @@ const AdminDashboard = ({ darkMode, toggleDarkMode, onExitAdmin }) => {
     { id: 'resume', label: 'Resume', Icon: GraduationCap },
     { id: 'certificates', label: `Certificates (${draft.certificates.length})`, Icon: Award },
     { id: 'blogs', label: `Daily Blog (${(draft.blogs || []).length})`, Icon: BookOpen },
+    { id: 'ai-feedback', label: `AI Feedback (${aiFeedback.length})`, Icon: ThumbsUp },
   ]
 
   return (
@@ -1073,6 +1159,187 @@ const AdminDashboard = ({ darkMode, toggleDarkMode, onExitAdmin }) => {
             )}
           </div>
         )}
+
+        {/* ── TAB 7: AI FEEDBACK ── */}
+        {activeTab === 'ai-feedback' && (() => {
+          const totalCount = aiFeedback.length
+          const likesCount = aiFeedback.filter((i) => i.rating === 'like').length
+          const dislikesCount = aiFeedback.filter((i) => i.rating === 'dislike').length
+          const approvalRate = totalCount > 0 ? Math.round((likesCount / totalCount) * 100) : 0
+          const filteredFeedback =
+            feedbackFilter === 'all'
+              ? aiFeedback
+              : aiFeedback.filter((i) => i.rating === feedbackFilter)
+
+          return (
+            <div className="space-y-5">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <h2 className="text-lg font-bold text-[#07324f] dark:text-[#fbad18] flex items-center gap-2">
+                    <Bot className="w-5 h-5" />
+                    AI Assistant Feedback
+                  </h2>
+                  <p className="text-xs text-gray-500 dark:text-gray-400">
+                    Review visitor likes and dislikes on Marelign AI responses along with the asked questions.
+                  </p>
+                </div>
+
+                <div className="flex items-center gap-2">
+                  <button
+                    onClick={loadAiFeedback}
+                    disabled={feedbackLoading}
+                    className="px-3 py-2 rounded-xl text-xs font-semibold border border-gray-200 dark:border-white/10 hover:border-[#fbad18] flex items-center gap-1.5 cursor-pointer"
+                  >
+                    <RefreshCw className={`w-3.5 h-3.5 ${feedbackLoading ? 'animate-spin' : ''}`} />
+                    Refresh
+                  </button>
+                  {totalCount > 0 && (
+                    <button
+                      onClick={handleClearFeedback}
+                      className="px-3 py-2 rounded-xl text-xs font-semibold border border-red-500/30 text-red-500 hover:bg-red-500/10 flex items-center gap-1.5 cursor-pointer"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" />
+                      Clear All
+                    </button>
+                  )}
+                </div>
+              </div>
+
+              {/* Summary Stats */}
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                <div className="p-4 rounded-2xl bg-white dark:bg-[#0c111a] border border-gray-200 dark:border-white/10">
+                  <div className="text-xs font-semibold text-gray-500 dark:text-gray-400">Total Ratings</div>
+                  <div className="text-2xl font-black text-[#07324f] dark:text-white mt-1">{totalCount}</div>
+                </div>
+                <div className="p-4 rounded-2xl bg-white dark:bg-[#0c111a] border border-emerald-500/25">
+                  <div className="text-xs font-semibold text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5">
+                    <ThumbsUp className="w-3.5 h-3.5" /> Likes
+                  </div>
+                  <div className="text-2xl font-black text-emerald-600 dark:text-emerald-400 mt-1">{likesCount}</div>
+                </div>
+                <div className="p-4 rounded-2xl bg-white dark:bg-[#0c111a] border border-red-500/25">
+                  <div className="text-xs font-semibold text-red-600 dark:text-red-400 flex items-center gap-1.5">
+                    <ThumbsDown className="w-3.5 h-3.5" /> Dislikes
+                  </div>
+                  <div className="text-2xl font-black text-red-600 dark:text-red-400 mt-1">{dislikesCount}</div>
+                </div>
+                <div className="p-4 rounded-2xl bg-white dark:bg-[#0c111a] border border-[#fbad18]/30">
+                  <div className="text-xs font-semibold text-[#d99006] dark:text-[#fbad18]">Approval Rate</div>
+                  <div className="text-2xl font-black text-[#d99006] dark:text-[#fbad18] mt-1">{approvalRate}%</div>
+                </div>
+              </div>
+
+              {/* Filter Pills */}
+              <div className="flex flex-wrap gap-2">
+                {[
+                  { id: 'all', label: `All (${totalCount})` },
+                  { id: 'like', label: `Likes (${likesCount})` },
+                  { id: 'dislike', label: `Dislikes (${dislikesCount})` },
+                ].map((f) => (
+                  <button
+                    key={f.id}
+                    onClick={() => setFeedbackFilter(f.id)}
+                    className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                      feedbackFilter === f.id
+                        ? 'bg-[#07324f] text-[#fbad18] shadow-sm'
+                        : 'bg-white dark:bg-white/[0.04] border border-gray-200 dark:border-white/10 text-gray-600 dark:text-gray-300 hover:border-[#fbad18]'
+                    }`}
+                  >
+                    {f.label}
+                  </button>
+                ))}
+              </div>
+
+              {/* Feedback Items */}
+              {filteredFeedback.length === 0 ? (
+                <div className="p-10 rounded-3xl bg-white dark:bg-[#0c111a] border border-gray-200 dark:border-white/10 text-center space-y-2">
+                  <Bot className="w-8 h-8 mx-auto text-[#fbad18]" />
+                  <p className="text-sm font-semibold text-gray-700 dark:text-gray-200">
+                    No AI feedback recorded yet
+                  </p>
+                  <p className="text-xs text-gray-500 dark:text-gray-400">
+                    When visitors click Like or Dislike on an AI response, their question, response, and rating will appear here.
+                  </p>
+                </div>
+              ) : (
+                <div className="space-y-4">
+                  {filteredFeedback.map((item) => (
+                    <div
+                      key={item.messageId}
+                      className="p-5 rounded-3xl bg-white dark:bg-[#0c111a] border border-gray-200 dark:border-white/10 space-y-3"
+                    >
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div className="flex items-center gap-2.5">
+                          <span
+                            className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold ${
+                              item.rating === 'like'
+                                ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400'
+                                : 'bg-red-500/15 text-red-600 dark:text-red-400'
+                            }`}
+                          >
+                            {item.rating === 'like' ? (
+                              <>
+                                <ThumbsUp className="w-3.5 h-3.5" /> Liked
+                              </>
+                            ) : (
+                              <>
+                                <ThumbsDown className="w-3.5 h-3.5" /> Disliked
+                              </>
+                            )}
+                          </span>
+                          {item.updatedAt && (
+                            <span className="text-xs text-gray-500 dark:text-gray-400">
+                              {new Date(item.updatedAt).toLocaleString()}
+                            </span>
+                          )}
+                        </div>
+
+                        <button
+                          onClick={() => handleDeleteFeedback(item.messageId)}
+                          className="p-1.5 rounded-lg text-red-500 hover:bg-red-500/10 cursor-pointer"
+                          title="Delete feedback entry"
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </button>
+                      </div>
+
+                      <div className="p-3.5 rounded-2xl bg-gray-50 dark:bg-white/[0.03] border border-gray-200/70 dark:border-white/10">
+                        <div className="text-[11px] font-bold uppercase tracking-wider text-[#07324f] dark:text-[#fbad18] mb-1">
+                          Asked Text
+                        </div>
+                        <p className="text-sm text-gray-800 dark:text-gray-100 whitespace-pre-wrap">
+                          {item.question || '(No question text captured)'}
+                        </p>
+                      </div>
+
+                      <div className="p-3.5 rounded-2xl bg-gray-50 dark:bg-white/[0.03] border border-gray-200/70 dark:border-white/10">
+                        <div className="text-[11px] font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-1">
+                          AI Response
+                        </div>
+                        <p className="text-xs sm:text-sm text-gray-700 dark:text-gray-300 whitespace-pre-wrap leading-relaxed">
+                          {item.response}
+                        </p>
+                      </div>
+
+                      {Array.isArray(item.sources) && item.sources.length > 0 && (
+                        <div className="flex flex-wrap gap-1.5">
+                          {item.sources.map((src, i) => (
+                            <span
+                              key={i}
+                              className="px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-[#07324f]/[0.07] dark:bg-[#07324f]/50 text-[#07324f] dark:text-[#fbad18]"
+                            >
+                              {src}
+                            </span>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          )
+        })()}
       </div>
     </div>
   )

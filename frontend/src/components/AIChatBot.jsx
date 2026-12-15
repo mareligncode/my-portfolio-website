@@ -2,8 +2,11 @@ import { useState, useRef, useEffect } from 'react'
 import {
   X, Send, Bot, User, Sparkles, Minimize2, Maximize2,
   Trash2, ExternalLink, Loader2, Zap, ChevronRight,
+  Copy, Check, ThumbsUp, ThumbsDown,
 } from 'lucide-react'
 import { askPortfolioAI } from '../utils/ragEngine'
+
+const AI_FEEDBACK_STORAGE_KEY = 'portfolio_ai_feedback'
 
 const SUGGESTED_PROMPTS = [
   { icon: '🏢', text: 'ERP project', full: 'Tell me in detail about the Vector Advert Enterprise ERP system Marelign built' },
@@ -19,9 +22,10 @@ const SUGGESTED_PROMPTS = [
 const AIChatBot = () => {
   const [isOpen, setIsOpen] = useState(false)
   const [isMinimized, setIsMinimized] = useState(false)
-  const [showBadge, setShowBadge] = useState(true)
   const [input, setInput] = useState('')
   const [loading, setLoading] = useState(false)
+  const [copiedId, setCopiedId] = useState(null)
+  const [ratings, setRatings] = useState({})
   const [messages, setMessages] = useState([
     {
       id: 'welcome',
@@ -50,7 +54,74 @@ const AIChatBot = () => {
   const handleOpen = () => {
     setIsOpen(true)
     setIsMinimized(false)
-    setShowBadge(false)
+  }
+
+  const handleCopy = async (id, text) => {
+    if (!text) return
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(text)
+      } else {
+        const ta = document.createElement('textarea')
+        ta.value = text
+        ta.style.position = 'fixed'
+        ta.style.opacity = '0'
+        document.body.appendChild(ta)
+        ta.select()
+        document.execCommand('copy')
+        document.body.removeChild(ta)
+      }
+      setCopiedId(id)
+      setTimeout(() => {
+        setCopiedId((curr) => (curr === id ? null : curr))
+      }, 1800)
+    } catch {
+      // Ignore clipboard permission errors
+    }
+  }
+
+  const handleFeedback = async (msg, nextChoice) => {
+    const current = ratings[msg.id] || null
+    const nextRating = current === nextChoice ? null : nextChoice
+
+    setRatings((prev) => {
+      const updated = { ...prev }
+      if (nextRating) {
+        updated[msg.id] = nextRating
+      } else {
+        delete updated[msg.id]
+      }
+      return updated
+    })
+
+    const payload = {
+      messageId: msg.id,
+      question: msg.question || '',
+      response: msg.text,
+      rating: nextRating,
+      sources: msg.sources || [],
+      updatedAt: new Date().toISOString(),
+    }
+
+    // Save local fallback so standalone dev also shows feedback in Admin
+    try {
+      const existing = JSON.parse(localStorage.getItem(AI_FEEDBACK_STORAGE_KEY) || '[]')
+      const filtered = Array.isArray(existing) ? existing.filter((item) => item.messageId !== msg.id) : []
+      const updatedList = nextRating ? [payload, ...filtered].slice(0, 100) : filtered
+      localStorage.setItem(AI_FEEDBACK_STORAGE_KEY, JSON.stringify(updatedList))
+    } catch {
+      // Ignore localStorage quota/parse issues
+    }
+
+    try {
+      await fetch('/api/ai-feedback', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      })
+    } catch {
+      // Offline / standalone Vite without serverless API
+    }
   }
 
   const handleClearChat = () => {
@@ -84,6 +155,7 @@ const AIChatBot = () => {
       setMessages(prev => [...prev, {
         id: 'a-' + Date.now(),
         role: 'assistant',
+        question: query,
         text: response.reply,
         sources: response.sources || [],
         timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
@@ -92,6 +164,7 @@ const AIChatBot = () => {
       setMessages(prev => [...prev, {
         id: 'err-' + Date.now(),
         role: 'assistant',
+        question: query,
         text: "Something went wrong. Please reach Marelign directly at [yimermarelign@gmail.com](mailto:yimermarelign@gmail.com) or via Telegram [@marelignY](https://t.me/marelignY).",
         sources: [],
         timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
@@ -252,12 +325,64 @@ const AIChatBot = () => {
                         style={msg.role === 'user' ? { background: 'linear-gradient(135deg,#07324f,#0d4b75)' } : {}}>
                         <div className="space-y-0.5">{renderText(msg.text)}</div>
                       </div>
-                      <div className={`flex items-center gap-2 px-1 ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}>
+                      <div className={`flex flex-wrap items-center gap-2 px-1 ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}>
                         <span className="text-[10px] text-gray-400 dark:text-gray-600">{msg.timestamp}</span>
                         {msg.sources?.length > 0 && (
                           <div className="flex items-center gap-1 text-[10px] text-[#d99006] dark:text-[#fbad18]">
                             <Sparkles className="w-2.5 h-2.5" />
                             <span>{msg.sources.slice(0, 2).join(' · ')}</span>
+                          </div>
+                        )}
+
+                        {/* Copy button for both asked text (user) and AI response */}
+                        <button
+                          type="button"
+                          onClick={() => handleCopy(msg.id, msg.text)}
+                          title={msg.role === 'user' ? 'Copy asked text' : 'Copy AI response'}
+                          className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md text-[10px] font-medium text-gray-500 dark:text-gray-400 hover:text-[#07324f] dark:hover:text-[#fbad18] hover:bg-gray-200/70 dark:hover:bg-white/10 transition-colors cursor-pointer"
+                        >
+                          {copiedId === msg.id ? (
+                            <>
+                              <Check className="w-2.5 h-2.5 text-emerald-500" />
+                              <span className="text-emerald-600 dark:text-emerald-400">Copied</span>
+                            </>
+                          ) : (
+                            <>
+                              <Copy className="w-2.5 h-2.5" />
+                              <span>Copy</span>
+                            </>
+                          )}
+                        </button>
+
+                        {/* Like / Dislike feedback on AI responses */}
+                        {msg.role === 'assistant' && msg.id !== 'welcome' && !msg.id.startsWith('reset-') && (
+                          <div className="inline-flex items-center gap-1">
+                            <button
+                              type="button"
+                              onClick={() => handleFeedback(msg, 'like')}
+                              title="Helpful response"
+                              aria-label="Like response"
+                              className={`p-1 rounded-md transition-colors cursor-pointer ${
+                                ratings[msg.id] === 'like'
+                                  ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400'
+                                  : 'text-gray-400 hover:text-emerald-600 dark:hover:text-emerald-400 hover:bg-gray-200/70 dark:hover:bg-white/10'
+                              }`}
+                            >
+                              <ThumbsUp className="w-3 h-3" />
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => handleFeedback(msg, 'dislike')}
+                              title="Not helpful"
+                              aria-label="Dislike response"
+                              className={`p-1 rounded-md transition-colors cursor-pointer ${
+                                ratings[msg.id] === 'dislike'
+                                  ? 'bg-red-500/15 text-red-600 dark:text-red-400'
+                                  : 'text-gray-400 hover:text-red-600 dark:hover:text-red-400 hover:bg-gray-200/70 dark:hover:bg-white/10'
+                              }`}
+                            >
+                              <ThumbsDown className="w-3 h-3" />
+                            </button>
                           </div>
                         )}
                       </div>

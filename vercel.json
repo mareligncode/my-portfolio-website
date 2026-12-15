@@ -24,6 +24,10 @@
       "destination": "/api/upload.js"
     },
     {
+      "source": "/api/ai-feedback",
+      "destination": "/api/ai-feedback.js"
+    },
+    {
       "source": "/((?!api/|assets/|.*\\..*).*)",
       "destination": "/index.html"
     }
