@@ -26,6 +26,9 @@ const AIChatBot = () => {
   const [loading, setLoading] = useState(false)
   const [copiedId, setCopiedId] = useState(null)
   const [ratings, setRatings] = useState({})
+  const [dislikeOpenId, setDislikeOpenId] = useState(null)
+  const [dislikeReason, setDislikeReason] = useState('')
+  const [reasonSavedId, setReasonSavedId] = useState(null)
   const [messages, setMessages] = useState([
     {
       id: 'welcome',
@@ -80,25 +83,13 @@ const AIChatBot = () => {
     }
   }
 
-  const handleFeedback = async (msg, nextChoice) => {
-    const current = ratings[msg.id] || null
-    const nextRating = current === nextChoice ? null : nextChoice
-
-    setRatings((prev) => {
-      const updated = { ...prev }
-      if (nextRating) {
-        updated[msg.id] = nextRating
-      } else {
-        delete updated[msg.id]
-      }
-      return updated
-    })
-
+  const persistFeedback = async (msg, nextRating, reasonText = '') => {
     const payload = {
       messageId: msg.id,
       question: msg.question || '',
       response: msg.text,
       rating: nextRating,
+      reason: nextRating === 'dislike' ? reasonText.trim() : '',
       sources: msg.sources || [],
       updatedAt: new Date().toISOString(),
     }
@@ -122,6 +113,44 @@ const AIChatBot = () => {
     } catch {
       // Offline / standalone Vite without serverless API
     }
+  }
+
+  const handleFeedback = async (msg, nextChoice) => {
+    const current = ratings[msg.id] || null
+    const nextRating = current === nextChoice ? null : nextChoice
+
+    setRatings((prev) => {
+      const updated = { ...prev }
+      if (nextRating) {
+        updated[msg.id] = nextRating
+      } else {
+        delete updated[msg.id]
+      }
+      return updated
+    })
+
+    if (nextRating === 'dislike') {
+      setDislikeOpenId(msg.id)
+      setDislikeReason('')
+    } else if (dislikeOpenId === msg.id) {
+      setDislikeOpenId(null)
+      setDislikeReason('')
+    }
+
+    await persistFeedback(msg, nextRating, '')
+  }
+
+  const handleSubmitDislikeReason = async (msg, customReason) => {
+    const reasonText = (customReason ?? dislikeReason).trim()
+    setDislikeOpenId(null)
+    setDislikeReason('')
+    if (!reasonText) return
+
+    await persistFeedback(msg, 'dislike', reasonText)
+    setReasonSavedId(msg.id)
+    setTimeout(() => {
+      setReasonSavedId((curr) => (curr === msg.id ? null : curr))
+    }, 2200)
   }
 
   const handleClearChat = () => {
@@ -386,6 +415,64 @@ const AIChatBot = () => {
                           </div>
                         )}
                       </div>
+
+                      {/* Optional Dislike Reason Box */}
+                      {dislikeOpenId === msg.id && ratings[msg.id] === 'dislike' && (
+                        <div className="mt-1.5 p-2.5 rounded-2xl bg-white dark:bg-gray-800/95 border border-red-500/30 shadow-sm space-y-2">
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="text-[11px] font-semibold text-gray-700 dark:text-gray-200">
+                              What went wrong? (optional)
+                            </span>
+                            <button
+                              type="button"
+                              onClick={() => setDislikeOpenId(null)}
+                              className="text-[10px] text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 cursor-pointer"
+                            >
+                              Skip
+                            </button>
+                          </div>
+                          <div className="flex flex-wrap gap-1">
+                            {['Inaccurate', 'Incomplete', 'Not relevant', 'Too long'].map((chip) => (
+                              <button
+                                key={chip}
+                                type="button"
+                                onClick={() => handleSubmitDislikeReason(msg, chip)}
+                                className="px-2 py-0.5 rounded-lg text-[10px] font-semibold border border-gray-200 dark:border-white/10 text-gray-600 dark:text-gray-300 hover:border-red-400 hover:text-red-500 transition-colors cursor-pointer"
+                              >
+                                {chip}
+                              </button>
+                            ))}
+                          </div>
+                          <div className="flex items-center gap-1.5">
+                            <input
+                              type="text"
+                              value={dislikeReason}
+                              onChange={(e) => setDislikeReason(e.target.value)}
+                              onKeyDown={(e) => {
+                                if (e.key === 'Enter') {
+                                  e.preventDefault()
+                                  handleSubmitDislikeReason(msg)
+                                }
+                              }}
+                              placeholder="Write why you disliked this..."
+                              className="flex-1 px-2.5 py-1.5 rounded-xl text-[11px] bg-gray-50 dark:bg-black/30 border border-gray-200 dark:border-white/10 text-gray-800 dark:text-gray-100 outline-none focus:border-red-400"
+                            />
+                            <button
+                              type="button"
+                              onClick={() => handleSubmitDislikeReason(msg)}
+                              className="px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-[#07324f] text-[#fbad18] hover:opacity-90 cursor-pointer"
+                            >
+                              Send
+                            </button>
+                          </div>
+                        </div>
+                      )}
+
+                      {reasonSavedId === msg.id && (
+                        <div className="px-1 text-[10px] font-medium text-emerald-600 dark:text-emerald-400">
+                          Thanks! Your feedback was saved.
+                        </div>
+                      )}
                     </div>
                     {msg.role === 'user' && (
                       <div className="w-7 h-7 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5 bg-gray-200 dark:bg-gray-700">

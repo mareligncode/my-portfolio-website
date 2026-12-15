@@ -17,7 +17,7 @@ export default async function handler(req, res) {
     const db = await getDb()
 
     if (req.method === 'POST') {
-      const { messageId, question = '', response = '', rating, sources = [] } = req.body || {}
+      const { messageId, question = '', response = '', rating, reason = '', sources = [] } = req.body || {}
       if (!messageId || typeof messageId !== 'string') {
         return res.status(400).json({ error: 'messageId is required.' })
       }
@@ -35,6 +35,7 @@ export default async function handler(req, res) {
       }
 
       const now = new Date().toISOString()
+      const cleanReason = rating === 'dislike' ? String(reason || '').trim().slice(0, 1000) : ''
       await db.collection(COLLECTION).updateOne(
         { messageId },
         {
@@ -43,6 +44,7 @@ export default async function handler(req, res) {
             question: String(question).slice(0, 2000),
             response: String(response).slice(0, 8000),
             rating,
+            reason: cleanReason,
             sources: Array.isArray(sources) ? sources.slice(0, 10) : [],
             updatedAt: now,
           },
@@ -53,7 +55,7 @@ export default async function handler(req, res) {
         { upsert: true }
       )
 
-      return res.status(200).json({ success: true, rating, updatedAt: now })
+      return res.status(200).json({ success: true, rating, reason: cleanReason, updatedAt: now })
     }
 
     // Admin-only routes

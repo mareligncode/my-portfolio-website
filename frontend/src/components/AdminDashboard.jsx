@@ -1303,6 +1303,17 @@ const AdminDashboard = ({ darkMode, toggleDarkMode, onExitAdmin }) => {
                         </button>
                       </div>
 
+                      {item.rating === 'dislike' && item.reason && (
+                        <div className="p-3.5 rounded-2xl bg-red-500/10 border border-red-500/25">
+                          <div className="text-[11px] font-bold uppercase tracking-wider text-red-600 dark:text-red-400 mb-1">
+                            Why Disliked
+                          </div>
+                          <p className="text-sm text-red-700 dark:text-red-200 whitespace-pre-wrap">
+                            {item.reason}
+                          </p>
+                        </div>
+                      )}
+
                       <div className="p-3.5 rounded-2xl bg-gray-50 dark:bg-white/[0.03] border border-gray-200/70 dark:border-white/10">
                         <div className="text-[11px] font-bold uppercase tracking-wider text-[#07324f] dark:text-[#fbad18] mb-1">
                           Asked Text
